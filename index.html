@@ -285,7 +285,9 @@ img,video{display:block;max-width:100%}
 .k5 .stopka .firma{margin-top:18px;font-size:13px;color:#8d887d;line-height:1.5}
 .k5 .stopka .firma a{color:inherit}
 .k5 .bezumowy{margin-top:26px;font-weight:700}
-.k5 .zl.od{font:900 clamp(28px,5vw,48px)/1 var(--disp);padding-bottom:.18em;color:var(--acc)}
+.k5 .duza{font:900 clamp(52px,8.5vw,128px)/.92 var(--disp);letter-spacing:-.04em;min-height:1.9em;display:flex;align-items:flex-end}
+.k5 .duza.in{animation:duza .5s cubic-bezier(.25,1.35,.45,1)}
+@keyframes duza{from{opacity:0;transform:translateY(.25em)}to{opacity:1;transform:none}}
 .k5 .opcje{grid-template-columns:repeat(5,1fr)}
 .k5 .opcje button:nth-child(n){text-align:center}.k5 .opcje button:first-child{text-align:left}.k5 .opcje button:last-child{text-align:right}
 .k5 .naroz{border:2px solid var(--acc);border-radius:16px;padding:14px 16px;max-width:260px}
@@ -407,7 +409,6 @@ img,video{display:block;max-width:100%}
    "description": "ZOVU to agencja marketingu z Warszawy. Prowadzimy social media i reklamy, nagrywamy i montujemy rolki, budujemy strony i automatyzacje. Pracujemy z firmami z całej Polski i z zagranicy.",
    "email": "zovu.pl@gmail.com",
    "telephone": "+48571795097",
-   "priceRange": "50-3000+ PLN",
    "address": {
     "@type": "PostalAddress",
     "addressLocality": "Warszawa",
@@ -476,74 +477,37 @@ img,video{display:block;max-width:100%}
      {
       "@type": "Offer",
       "name": "Strona www",
-      "description": "Strona firmowa albo landing page; więcej przy sklepie, płatnościach, wielu podstronach lub językach",
-      "priceCurrency": "PLN",
-      "priceSpecification": {
-       "@type": "PriceSpecification",
-       "minPrice": "1000",
-       "priceCurrency": "PLN"
-      }
+      "description": "Strona firmowa albo landing page; więcej przy sklepie, płatnościach, wielu podstronach lub językach"
      },
      {
       "@type": "Offer",
       "name": "Montaż rolki",
-      "description": "Jedna rolka: montaż, napisy, muzyka; przy stałych zleceniach taniej",
-      "priceCurrency": "PLN",
-      "priceSpecification": {
-       "@type": "PriceSpecification",
-       "minPrice": "100",
-       "priceCurrency": "PLN"
-      }
+      "description": "Jedna rolka: montaż, napisy, muzyka; przy stałych zleceniach taniej"
      },
      {
       "@type": "Offer",
       "name": "Design",
-      "description": "Post, grafika reklamowa, okładka, baner, materiały do druku",
-      "priceCurrency": "PLN",
-      "priceSpecification": {
-       "@type": "PriceSpecification",
-       "minPrice": "50",
-       "priceCurrency": "PLN"
-      }
+      "description": "Post, grafika reklamowa, okładka, baner, materiały do druku"
      },
      {
       "@type": "Offer",
       "name": "Reklama Meta, Google i TikTok Ads",
-      "description": "Konfiguracja i prowadzenie kampanii, wycena po rozmowie",
-      "priceCurrency": "PLN"
+      "description": "Konfiguracja i prowadzenie kampanii, wycena po rozmowie"
      },
      {
       "@type": "Offer",
       "name": "Automatyzacje i AI w firmie",
-      "description": "Wdrożenie AI w procesach firmy",
-      "priceCurrency": "PLN",
-      "priceSpecification": {
-       "@type": "PriceSpecification",
-       "minPrice": "1500",
-       "priceCurrency": "PLN"
-      }
+      "description": "Wdrożenie AI w procesach firmy"
      },
      {
       "@type": "Offer",
       "name": "Pełne prowadzenie marketingu",
-      "description": "Social media, strona, wideo, grafiki, druk i reklama targetowana",
-      "priceCurrency": "PLN",
-      "priceSpecification": {
-       "@type": "PriceSpecification",
-       "minPrice": "3000",
-       "priceCurrency": "PLN"
-      }
+      "description": "Social media, strona, wideo, grafiki, druk i reklama targetowana"
      },
      {
       "@type": "Offer",
       "name": "Autopilot treści",
-      "description": "Automatyczne publikacje, start w 24 godziny",
-      "priceCurrency": "PLN",
-      "priceSpecification": {
-       "@type": "PriceSpecification",
-       "minPrice": "399",
-       "priceCurrency": "PLN"
-      }
+      "description": "Automatyczne publikacje, start w 24 godziny"
      }
     ]
    },
@@ -655,39 +619,15 @@ img,video{display:block;max-width:100%}
    "offers": [
     {
      "@type": "Offer",
-     "name": "Rolki i montaż: Start",
-     "price": 600,
-     "priceCurrency": "PLN",
-     "priceSpecification": {
-      "@type": "UnitPriceSpecification",
-      "price": 600,
-      "priceCurrency": "PLN",
-      "unitCode": "MON"
-     }
+     "name": "Rolki i montaż: Start"
     },
     {
      "@type": "Offer",
-     "name": "Rolki i montaż: Standard",
-     "price": 1000,
-     "priceCurrency": "PLN",
-     "priceSpecification": {
-      "@type": "UnitPriceSpecification",
-      "price": 1000,
-      "priceCurrency": "PLN",
-      "unitCode": "MON"
-     }
+     "name": "Rolki i montaż: Standard"
     },
     {
      "@type": "Offer",
-     "name": "Rolki i montaż: Premium",
-     "price": 1500,
-     "priceCurrency": "PLN",
-     "priceSpecification": {
-      "@type": "UnitPriceSpecification",
-      "price": 1500,
-      "priceCurrency": "PLN",
-      "unitCode": "MON"
-     }
+     "name": "Rolki i montaż: Premium"
     }
    ]
   },
@@ -781,7 +721,7 @@ img,video{display:block;max-width:100%}
      "name": "Ile kosztuje współpraca z ZOVU?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "Każdą firmę wyceniamy indywidualnie, na pierwszej bezpłatnej rozmowie: najpierw słuchamy, czego potrzebujesz, potem proponujemy rozwiązanie i cenę. Orientacyjne ceny „od” zobaczysz w cenniku."
+      "text": "Każdą firmę wyceniamy indywidualnie, na pierwszej bezpłatnej rozmowie: najpierw słuchamy, czego potrzebujesz, potem proponujemy rozwiązanie i cenę."
      }
     },
     {
@@ -881,7 +821,7 @@ img,video{display:block;max-width:100%}
 <header class="top">
  <a class="brand" href="#start" aria-label="ZOVU, początek strony"><img class="hz lt" src="/logo/logo_poziome_kolor.svg" alt="ZOVU" width="100" height="42"><img class="hz dk" src="/logo/logo_poziome_kolor_na_ciemne.svg" alt="ZOVU" width="100" height="42"></a>
  <button class="mbtn" id="mbtn" aria-expanded="false" aria-controls="menu"><i aria-hidden="true"></i>Menu</button>
- <nav class="menu" id="menu" aria-label="Menu"><a href="#uslugi">Usługi</a><a href="#realizacje">Realizacje</a><a href="#cennik">Cennik</a><a href="#zespol">Zespół</a><a href="#faq">FAQ</a><a class="cta" href="#kontakt">Napisz do nas</a></nav>
+ <nav class="menu" id="menu" aria-label="Menu"><a href="#uslugi">Usługi</a><a href="#realizacje">Realizacje</a><a href="#cennik">Wycena</a><a href="#zespol">Zespół</a><a href="#faq">FAQ</a><a class="cta" href="#kontakt">Napisz do nas</a></nav>
 </header>
 
 <main>
@@ -968,15 +908,12 @@ img,video{display:block;max-width:100%}
 <div class="k5">
 <section class="cennik" id="cennik" aria-labelledby="h-cen">
   <div class="wrap">
-    <h2 class="h2" id="h-cen">Ile to kosztuje?</h2>
-    <p class="say" style="margin-top:14px">Wybierz usługę i zobacz, od ilu się zaczyna. Dokładną cenę ustalamy razem na pierwszej, bezpłatnej rozmowie.</p>
+    <h2 class="h2" id="h-cen">Czego potrzebujesz?</h2>
+    <p class="say" style="margin-top:14px">Wybierz usługę. Cenę ustalamy razem na pierwszej, bezpłatnej rozmowie, specjalnie pod Twoją firmę.</p>
     <div class="cennik-g">
       <div>
         <div class="cena" aria-live="polite">
-          <p class="zl od">od</p>
-          <div class="odo" id="odo" aria-hidden="true"></div>
-          <p class="zl">zł<small id="pJedn"></small></p>
-          <span class="sr" id="cenaSr">od 1000 zł, strona www</span>
+          <p class="duza" id="pDuza">Strona www</p>
         </div>
         <div class="suwak">
           <label class="sr" for="rng">Usługa</label>
@@ -992,19 +929,19 @@ img,video{display:block;max-width:100%}
       </div>
       <div class="plan">
         <div>
-          <h3 id="pNazwa">Strona www</h3>
+          <h3 id="pNazwa" class="sr">Strona www</h3>
           <p class="znak" id="pZnak"></p>
           <ul id="pLista"></ul>
         </div>
         <div>
-          <div class="naroz"><b>Cenę ustalamy na rozmowie</b><p id="pWhy"></p></div>
+          <div class="naroz"><b>Cena indywidualnie</b><p id="pWhy"></p></div>
         </div>
       </div>
     </div>
     <a class="btn" href="#kontakt" id="wezPlan">Umów bezpłatną rozmowę</a>
     <div class="inne">
       <a href="#kontakt"><span><b>Reklama Meta, Google i TikTok Ads</b><span>Konfiguracja kampanii, odbiorcy, piksel, codzienna opieka. Wycena na rozmowie.</span></span><em>wycena</em></a>
-      <a href="/autopilot/"><span><b>Autopilot treści</b><span>Uruchamiamy w 24 godziny.</span></span><em>od 399 zł</em></a>
+      <a href="/autopilot/"><span><b>Autopilot treści</b><span>Uruchamiamy w 24 godziny.</span></span><em>zobacz</em></a>
       <a href="/dla-agencji/"><span><b>Montaż dla agencji</b></span><em>zobacz</em></a>
     </div>
     <p class="bezumowy">Bez umowy na rok. Cenę ustalamy na pierwszej rozmowie, indywidualnie.</p>
@@ -1036,7 +973,7 @@ img,video{display:block;max-width:100%}
 <section class="sek" id="faq" aria-labelledby="h-faq">
   <div class="wrap">
     <div class="glowa"><h2 class="h2" id="h-faq">Pytania</h2><p>Najczęściej pytacie o to samo. Jeśli czegoś tu brakuje, napisz na WhatsApp.</p></div>
-    <div class="faq"><details><summary>Ile kosztuje współpraca z ZOVU?</summary><p>Każdą firmę wyceniamy indywidualnie, na pierwszej bezpłatnej rozmowie: najpierw słuchamy, czego potrzebujesz, potem proponujemy rozwiązanie i cenę. Orientacyjne ceny „od” zobaczysz w cenniku.</p></details><details><summary>Ile trwa start?</summary><p>Darmowy projekt (plan, prototyp strony albo rolkę) dostajesz w ciągu 48 godzin od rozmowy. Autopilota treści uruchamiamy w 24 godziny. Większy zakres, na przykład reklamę i prowadzenie profili, zaczynamy po ustaleniu planu.</p></details><details><summary>Czy muszę nagrywać filmy albo pokazywać twarz?</summary><p>Nie. Robimy rolki z grafik, zdjęć i materiałów, które już masz, albo z nagrań z telefonu. Jeśli chcesz, przyjedziemy nagrać na miejscu w Warszawie lub na Śląsku, w innych miastach po ustaleniu.</p></details><details><summary>Gdzie działacie?</summary><p>Jesteśmy w Warszawie i pracujemy z firmami z całej Polski. Mamy też klientów za granicą, na przykład markę New Orchard z Zurychu. Większość pracy robimy zdalnie.</p></details><details><summary>Z kim pracowaliście?</summary><p>Między innymi z TVN przy programie Amorki, z galami Fight Mode, z marką New Orchard, z klubem PickActive, a także z MAG SHAURMA, MAYA GOLD, Bee Gelato i Bar Gucio.</p></details><details><summary>Jak wygląda współpraca na co dzień?</summary><p>My piszemy, montujemy i publikujemy, Ty akceptujesz. Kontakt jest na WhatsAppie, a co miesiąc dostajesz raport z wynikami. Pliki źródłowe zostają u Ciebie.</p></details><details><summary>Czy podpisuję umowę na rok?</summary><p>Nie. Umowa jest miesięczna i możesz ją zakończyć w dowolnym momencie.</p></details></div>
+    <div class="faq"><details><summary>Ile kosztuje współpraca z ZOVU?</summary><p>Każdą firmę wyceniamy indywidualnie, na pierwszej bezpłatnej rozmowie: najpierw słuchamy, czego potrzebujesz, potem proponujemy rozwiązanie i cenę.</p></details><details><summary>Ile trwa start?</summary><p>Darmowy projekt (plan, prototyp strony albo rolkę) dostajesz w ciągu 48 godzin od rozmowy. Autopilota treści uruchamiamy w 24 godziny. Większy zakres, na przykład reklamę i prowadzenie profili, zaczynamy po ustaleniu planu.</p></details><details><summary>Czy muszę nagrywać filmy albo pokazywać twarz?</summary><p>Nie. Robimy rolki z grafik, zdjęć i materiałów, które już masz, albo z nagrań z telefonu. Jeśli chcesz, przyjedziemy nagrać na miejscu w Warszawie lub na Śląsku, w innych miastach po ustaleniu.</p></details><details><summary>Gdzie działacie?</summary><p>Jesteśmy w Warszawie i pracujemy z firmami z całej Polski. Mamy też klientów za granicą, na przykład markę New Orchard z Zurychu. Większość pracy robimy zdalnie.</p></details><details><summary>Z kim pracowaliście?</summary><p>Między innymi z TVN przy programie Amorki, z galami Fight Mode, z marką New Orchard, z klubem PickActive, a także z MAG SHAURMA, MAYA GOLD, Bee Gelato i Bar Gucio.</p></details><details><summary>Jak wygląda współpraca na co dzień?</summary><p>My piszemy, montujemy i publikujemy, Ty akceptujesz. Kontakt jest na WhatsAppie, a co miesiąc dostajesz raport z wynikami. Pliki źródłowe zostają u Ciebie.</p></details><details><summary>Czy podpisuję umowę na rok?</summary><p>Nie. Umowa jest miesięczna i możesz ją zakończyć w dowolnym momencie.</p></details></div>
   </div>
 </section>
 
@@ -1217,24 +1154,18 @@ function Kinetic(root,{drop=false}={}){
 Kinetic($('#foot'));
 /* ===== cennik ===== */
 const PL=[
-  {n:'Design',c:50,j:'za grafikę',z:'Posty, reklamy, okładki, druk',l:['Posty i reklamy','Okładki i banery','Materiały do druku'],why:'Przy serii grafik taniej.'},
-  {n:'Montaż rolki',c:100,j:'za rolkę',z:'Przy stałych zleceniach taniej',l:['Montaż i napisy','Muzyka i dźwięk','Także z Twoich nagrań'],why:'Przy stałych zleceniach taniej.'},
-  {n:'Strona www',c:1000,j:'',z:'Gotowa pod reklamę',l:['Projekt i teksty','Wersja na telefon','Domena i analityka'],why:'Więcej przy sklepie, płatnościach lub kilku językach.'},
-  {n:'Automatyzacje i AI',c:1500,j:'',z:'Mniej ręcznej roboty',l:['AI w procesach firmy','Automatyczne odpowiedzi','Autopilot treści'],why:'Zależy od liczby procesów i systemów.'},
-  {n:'Pełny marketing',c:3000,j:'',z:'Wszystko w jednym miejscu',l:['Social media i wideo','Strona i jej utrzymanie','Grafiki, druk i reklama'],why:'Zależy od kanałów i budżetu reklamy.'}
+  {n:'Design',z:'Posty, reklamy, okładki, druk',l:['Posty i reklamy','Okładki i banery','Materiały do druku'],why:'Wyceniamy po rozmowie, przy serii grafik taniej.'},
+  {n:'Montaż rolki',z:'Przy stałych zleceniach taniej',l:['Montaż i napisy','Muzyka i dźwięk','Także z Twoich nagrań'],why:'Przy stałych zleceniach taniej.'},
+  {n:'Strona www',z:'Gotowa pod reklamę',l:['Projekt i teksty','Wersja na telefon','Domena i analityka'],why:'Zależy od liczby podstron, sklepu i płatności.'},
+  {n:'Automatyzacje i AI',z:'Mniej ręcznej roboty',l:['AI w procesach firmy','Automatyczne odpowiedzi','Autopilot treści'],why:'Zależy od liczby procesów i systemów.'},
+  {n:'Pełny marketing',z:'Wszystko w jednym miejscu',l:['Social media i wideo','Strona i jej utrzymanie','Grafiki, druk i reklama'],why:'Zależy od kanałów i budżetu reklamy.'}
 ];
-const odo=$('#odo'); const cols=[];
-for(let i=0;i<4;i++){ const c=document.createElement('span'); c.className='col'; const s=document.createElement('span'); s.className='strip'; for(let d=0;d<10;d++){const x=document.createElement('span');x.textContent=d;s.appendChild(x);} c.appendChild(s); odo.appendChild(c); cols.push(c); }
 let plan=2; let wybranyPlan='';
-function digitW(){ const t=document.createElement('span'); t.style.cssText='position:absolute;visibility:hidden;white-space:nowrap;letter-spacing:0'; odo.appendChild(t); const w=[]; for(let d=0;d<10;d++){ t.textContent=d; w.push(t.getBoundingClientRect().width); } t.remove(); return w; }
 addEventListener('resize',()=>setPlan(plan,false));
 document.fonts&&document.fonts.ready.then(()=>setPlan(plan,false));
 function setPlan(i,anim=true){ plan=i; const p=PL[i];
-  const s=String(p.c).padStart(4,' ');
-  const dw=digitW();
-  cols.forEach((c,k)=>{ const ch=s[k]; if(ch===' '){ c.classList.add('off'); c.style.width='0'; } else { c.classList.remove('off'); c.style.width=dw[+ch]+'px'; c.firstChild.style.transform=`translateY(${-(+ch)*0.82}em)`; } });
   $('#pNazwa').textContent=p.n; $('#pZnak').textContent=p.z; $('#pLista').innerHTML=p.l.map(x=>'<li>'+x+'</li>').join('');
-  $('#cenaSr').textContent='od '+p.c+' zł, '+p.n; $('#pJedn').textContent=p.j; $('#pWhy').textContent=p.why; $('#rng').value=i; $('#rng').setAttribute('aria-valuetext',p.n);
+  const D=$('#pDuza'); if(anim&&!RM){D.classList.remove('in');void D.offsetWidth;D.classList.add('in');} D.textContent=p.n; $('#pWhy').textContent=p.why; $('#rng').value=i; $('#rng').setAttribute('aria-valuetext',p.n);
   document.querySelectorAll('#opcje button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.i==i));
 }
 // szerokość kolumn cyfr
