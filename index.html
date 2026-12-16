@@ -285,22 +285,12 @@ img,video{display:block;max-width:100%}
 .k5 .stopka .firma{margin-top:18px;font-size:13px;color:#8d887d;line-height:1.5}
 .k5 .stopka .firma a{color:inherit}
 .k5 .bezumowy{margin-top:26px;font-weight:700}
-.k5 .ceny{list-style:none;display:grid;gap:12px;margin-top:40px}
-.k5 .ceny li{display:flex;justify-content:space-between;align-items:flex-start;gap:20px;background:#1d1c1a;border-radius:18px;padding:24px;transition:background-color .2s}
-.k5 .ceny li:hover{background:#2a2926}
-.k5 .ceny h3{font:800 clamp(22px,2.4vw,30px)/1.1 var(--disp);letter-spacing:-.02em}
-.k5 .ceny p{color:#cfcabe;font-size:15px;margin-top:8px;max-width:60ch}
-.k5 .ceny .why{color:#a8a397;font-size:14px}
-.k5 .ceny em{font-style:normal;color:var(--acc);font:900 clamp(22px,2.6vw,32px)/1 var(--disp);white-space:nowrap}
-.k5 .ceny li.full{border:2px solid var(--acc)}
-.k5 .ceny li.hot{border-color:#3a3833}
-.k5 .indyw{margin-top:28px;background:var(--acc);color:#111;border-radius:22px;padding:clamp(24px,4vw,44px)}
-.k5 .indyw h3{font:900 clamp(28px,4vw,52px)/1 var(--disp);letter-spacing:-.03em}
-.k5 .indyw p{margin-top:14px;font-size:18px;max-width:62ch}
-.k5 .cennik .indyw .btn{background:#111;color:#F6F4EF;margin-top:22px;width:auto}
-.k5 .cennik .indyw .btn:hover{background:#333}
-@media (min-width:900px){.k5 .ceny{grid-template-columns:1fr 1fr}.k5 .ceny li.full{grid-column:1/-1}.k5 .inne{grid-template-columns:repeat(2,1fr)}}
-@media (max-width:560px){.k5 .ceny li{flex-direction:column;gap:12px}}
+.k5 .zl.od{font:900 clamp(28px,5vw,48px)/1 var(--disp);padding-bottom:.18em;color:var(--acc)}
+.k5 .opcje{grid-template-columns:repeat(5,1fr)}
+.k5 .opcje button:nth-child(n){text-align:center}.k5 .opcje button:first-child{text-align:left}.k5 .opcje button:last-child{text-align:right}
+.k5 .naroz{border:2px solid var(--acc);border-radius:16px;padding:14px 16px;max-width:260px}
+.k5 .naroz b{color:var(--acc);font:800 16px/1.2 var(--disp)}
+.k5 .naroz p{margin-top:6px;font-size:14px;color:#d9d4c9}
 .k5 .kroki{display:grid;gap:14px}
 .k5 .krok{background:var(--paper);border-radius:22px;padding:24px 22px 26px;display:grid;grid-template-columns:auto 1fr;gap:4px 18px;align-items:start}
 .k5 .krok .n{grid-row:span 2;font:900 64px/.8 var(--disp);letter-spacing:-.06em;color:var(--acc);min-width:44px}
@@ -347,7 +337,7 @@ img,video{display:block;max-width:100%}
 .k5 .cennik-g{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:72px;align-items:start}
 .k5 .plan{grid-template-columns:1fr 1fr;align-items:start}
 .k5 .cennik .btn{width:auto}
-.k5 .inne{grid-template-columns:repeat(2,1fr)}
+.k5 .inne{grid-template-columns:repeat(3,1fr)}
 .k5 .kroki{grid-template-columns:repeat(3,1fr);gap:18px}
 .k5 .krok{grid-template-columns:1fr;padding:34px 30px 38px}
 .k5 .krok .n{grid-row:auto;font-size:120px;margin-bottom:18px}
@@ -791,7 +781,7 @@ img,video{display:block;max-width:100%}
      "name": "Ile kosztuje współpraca z ZOVU?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "Strona www od 1000 zł, montaż rolki od 100 zł (przy stałych zleceniach taniej), design od 50 zł, automatyzacje i wdrożenie AI od 1500 zł, pełne prowadzenie marketingu od 3000 zł. Reklamę Meta, Google i TikTok Ads wyceniamy po rozmowie. Dokładną cenę ustalamy na pierwszym spotkaniu, zależnie od Twoich potrzeb."
+      "text": "Każdą firmę wyceniamy indywidualnie, na pierwszej bezpłatnej rozmowie: najpierw słuchamy, czego potrzebujesz, potem proponujemy rozwiązanie i cenę. Orientacyjne ceny „od” zobaczysz w cenniku."
      }
     },
     {
@@ -978,26 +968,46 @@ img,video{display:block;max-width:100%}
 <div class="k5">
 <section class="cennik" id="cennik" aria-labelledby="h-cen">
   <div class="wrap">
-    <h2 class="h2" id="h-cen">Cennik</h2>
-    <p class="say" style="margin-top:14px">Każdą firmę wyceniamy indywidualnie. Ceny poniżej to tylko punkt wyjścia, a dokładną ustalamy razem na pierwszej rozmowie.</p>
-    <ul class="ceny">
-      <li class="full"><div><h3>Pełne prowadzenie marketingu</h3><p>Profile w social media, stworzenie i utrzymanie strony, montaż i publikacja wideo, grafiki i posty, materiały do druku oraz reklama targetowana we wszystkich social mediach.</p><p class="why">Dlaczego „od”? Zakres zależy od liczby kanałów, publikacji i budżetu reklamowego. Ustalamy go razem na pierwszym spotkaniu.</p></div><em>od 3000 zł</em></li>
-      <li class="full hot"><div><h3>Reklama Meta, Google i TikTok Ads</h3><p>Konfiguracja kampanii, grupy odbiorców, piksel i konwersje. Potem codziennie pilnujemy budżetu i wyników, a Ty dostajesz raport.</p><p class="why">Budżet i zakres kampanii zależą od Twojego celu, dlatego ustalamy je na rozmowie.</p></div><em>indywidualnie</em></li>
-      <li><div><h3>Strona www</h3><p>Strona firmowa albo landing page: projekt, teksty, wersja na telefon, domena, analityka i gotowość pod reklamę.</p><p class="why">Dlaczego „od”? 1000 zł to prosta strona z kilkoma sekcjami. Więcej kosztuje, gdy potrzebujesz sklepu, płatności online, wielu podstron, kilku języków albo połączenia z innymi systemami.</p></div><em>od 1000 zł</em></li>
-      <li><div><h3>Montaż rolki</h3><p>Jedna rolka: montaż, napisy, muzyka i dźwięk. Także z nagrań, które już masz w telefonie.</p><p class="why">Przy stałych zleceniach cena za rolkę jest niższa.</p></div><em>od 100 zł</em></li>
-      <li><div><h3>Design</h3><p>Post, grafika reklamowa, okładka, baner albo materiały do druku.</p></div><em>od 50 zł</em></li>
-      <li><div><h3>Automatyzacje i AI w firmie</h3><p>Wdrożenie AI w procesach: automatyczne odpowiedzi, raporty, obieg zapytań, autopilot treści.</p></div><em>od 1500 zł</em></li>
-    </ul>
-    <div class="indyw">
-      <h3>Cenę ustalamy razem, na pierwszej rozmowie.</h3>
-      <p>Najpierw to my dzwonimy i słuchamy: co sprzedajesz, co już masz i ile chcesz wydać. Potem proponujemy rozwiązanie przygotowane specjalnie dla Ciebie. Rozmowa jest bezpłatna i do niczego nie zobowiązuje.</p>
-      <a class="btn" href="https://wa.me/48571795097?text=Cze%C5%9B%C4%87%21%20Chc%C4%99%20um%C3%B3wi%C4%87%20bezp%C5%82atn%C4%85%20rozmow%C4%99%20o%20mojej%20firmie." target="_blank" rel="noopener">Umów bezpłatną rozmowę</a>
+    <h2 class="h2" id="h-cen">Ile to kosztuje?</h2>
+    <p class="say" style="margin-top:14px">Wybierz usługę i zobacz, od ilu się zaczyna. Dokładną cenę ustalamy razem na pierwszej, bezpłatnej rozmowie.</p>
+    <div class="cennik-g">
+      <div>
+        <div class="cena" aria-live="polite">
+          <p class="zl od">od</p>
+          <div class="odo" id="odo" aria-hidden="true"></div>
+          <p class="zl">zł<small id="pJedn"></small></p>
+          <span class="sr" id="cenaSr">od 1000 zł, strona www</span>
+        </div>
+        <div class="suwak">
+          <label class="sr" for="rng">Usługa</label>
+          <input type="range" id="rng" min="0" max="4" step="1" value="2" aria-valuetext="Strona www">
+          <div class="opcje" id="opcje">
+            <button data-i="0" aria-pressed="false">Design</button>
+            <button data-i="1" aria-pressed="false">Rolka</button>
+            <button data-i="2" aria-pressed="true">Strona www</button>
+            <button data-i="3" aria-pressed="false">Automatyzacje AI</button>
+            <button data-i="4" aria-pressed="false">Pełny marketing</button>
+          </div>
+        </div>
+      </div>
+      <div class="plan">
+        <div>
+          <h3 id="pNazwa">Strona www</h3>
+          <p class="znak" id="pZnak"></p>
+          <ul id="pLista"></ul>
+        </div>
+        <div>
+          <div class="naroz"><b>Cenę ustalamy na rozmowie</b><p id="pWhy"></p></div>
+        </div>
+      </div>
     </div>
+    <a class="btn" href="#kontakt" id="wezPlan">Umów bezpłatną rozmowę</a>
     <div class="inne">
+      <a href="#kontakt"><span><b>Reklama Meta, Google i TikTok Ads</b><span>Konfiguracja kampanii, odbiorcy, piksel, codzienna opieka. Wycena na rozmowie.</span></span><em>wycena</em></a>
       <a href="/autopilot/"><span><b>Autopilot treści</b><span>Uruchamiamy w 24 godziny.</span></span><em>od 399 zł</em></a>
       <a href="/dla-agencji/"><span><b>Montaż dla agencji</b></span><em>zobacz</em></a>
     </div>
-    <p class="bezumowy">Bez umowy na rok. Na start darmowy projekt.</p>
+    <p class="bezumowy">Bez umowy na rok. Cenę ustalamy na pierwszej rozmowie, indywidualnie.</p>
   </div>
 </section>
 
@@ -1014,10 +1024,11 @@ img,video{display:block;max-width:100%}
 
 <section class="sek" id="zespol" aria-labelledby="h-zes">
   <div class="wrap">
-    <div class="glowa"><h2 class="h2" id="h-zes">Kto to robi</h2><p>Dwie osoby. Piszesz bezpośrednio do tego, kto robi Twój projekt. Rozmawiamy po polsku, angielsku i rosyjsku.</p></div>
+    <div class="glowa"><h2 class="h2" id="h-zes">Kto to robi</h2><p>Trzy osoby. Piszesz bezpośrednio do tego, kto robi Twój projekt. Rozmawiamy po polsku, angielsku i rosyjsku.</p></div>
     <ul class="ludzie" id="ludzie">
       <li class="osoba"><img src="/img/zespol-mat-480.webp" alt="Mat" loading="lazy" width="480" height="480"><div><h3>Mat</h3><p class="rola">CEO, strategia i reklama</p><p class="bio">Prowadzi kampanie Meta, Google i YouTube oraz kontakt z klientami.</p><a href="https://www.instagram.com/matodmarketingu/">@matodmarketingu</a></div></li>
       <li class="osoba"><img src="/img/zespol-zah-480.webp" alt="Zah" loading="lazy" width="480" height="480"><div><h3>Zah</h3><p class="rola">Strony, automatyzacje, montaż</p><p class="bio">Buduje strony, autopilota treści i automatyzacje. Montuje rolki.</p><a href="https://www.instagram.com/zahcreator/">@zahcreator</a></div></li>
+      <li class="osoba"><img src="/img/zespol-alex-480.webp" alt="Alex" loading="lazy" width="480" height="480"><div><h3>Alex</h3><p class="rola">Wideo i reklama</p><p class="bio">Montażysta i specjalista od reklam. Łączy produkcję wideo z kampaniami.</p><a href="https://www.instagram.com/dmitriev.creative/">@dmitriev.creative</a></div></li>
     </ul>
   </div>
 </section>
@@ -1025,7 +1036,7 @@ img,video{display:block;max-width:100%}
 <section class="sek" id="faq" aria-labelledby="h-faq">
   <div class="wrap">
     <div class="glowa"><h2 class="h2" id="h-faq">Pytania</h2><p>Najczęściej pytacie o to samo. Jeśli czegoś tu brakuje, napisz na WhatsApp.</p></div>
-    <div class="faq"><details><summary>Ile kosztuje współpraca z ZOVU?</summary><p>Strona www od 1000 zł, montaż rolki od 100 zł (przy stałych zleceniach taniej), design od 50 zł, automatyzacje i wdrożenie AI od 1500 zł, pełne prowadzenie marketingu od 3000 zł. Reklamę Meta, Google i TikTok Ads wyceniamy po rozmowie. Dokładną cenę ustalamy na pierwszym spotkaniu, zależnie od Twoich potrzeb.</p></details><details><summary>Ile trwa start?</summary><p>Darmowy projekt (plan, prototyp strony albo rolkę) dostajesz w ciągu 48 godzin od rozmowy. Autopilota treści uruchamiamy w 24 godziny. Większy zakres, na przykład reklamę i prowadzenie profili, zaczynamy po ustaleniu planu.</p></details><details><summary>Czy muszę nagrywać filmy albo pokazywać twarz?</summary><p>Nie. Robimy rolki z grafik, zdjęć i materiałów, które już masz, albo z nagrań z telefonu. Jeśli chcesz, przyjedziemy nagrać na miejscu w Warszawie lub na Śląsku, w innych miastach po ustaleniu.</p></details><details><summary>Gdzie działacie?</summary><p>Jesteśmy w Warszawie i pracujemy z firmami z całej Polski. Mamy też klientów za granicą, na przykład markę New Orchard z Zurychu. Większość pracy robimy zdalnie.</p></details><details><summary>Z kim pracowaliście?</summary><p>Między innymi z TVN przy programie Amorki, z galami Fight Mode, z marką New Orchard, z klubem PickActive, a także z MAG SHAURMA, MAYA GOLD, Bee Gelato i Bar Gucio.</p></details><details><summary>Jak wygląda współpraca na co dzień?</summary><p>My piszemy, montujemy i publikujemy, Ty akceptujesz. Kontakt jest na WhatsAppie, a co miesiąc dostajesz raport z wynikami. Pliki źródłowe zostają u Ciebie.</p></details><details><summary>Czy podpisuję umowę na rok?</summary><p>Nie. Umowa jest miesięczna i możesz ją zakończyć w dowolnym momencie.</p></details></div>
+    <div class="faq"><details><summary>Ile kosztuje współpraca z ZOVU?</summary><p>Każdą firmę wyceniamy indywidualnie, na pierwszej bezpłatnej rozmowie: najpierw słuchamy, czego potrzebujesz, potem proponujemy rozwiązanie i cenę. Orientacyjne ceny „od” zobaczysz w cenniku.</p></details><details><summary>Ile trwa start?</summary><p>Darmowy projekt (plan, prototyp strony albo rolkę) dostajesz w ciągu 48 godzin od rozmowy. Autopilota treści uruchamiamy w 24 godziny. Większy zakres, na przykład reklamę i prowadzenie profili, zaczynamy po ustaleniu planu.</p></details><details><summary>Czy muszę nagrywać filmy albo pokazywać twarz?</summary><p>Nie. Robimy rolki z grafik, zdjęć i materiałów, które już masz, albo z nagrań z telefonu. Jeśli chcesz, przyjedziemy nagrać na miejscu w Warszawie lub na Śląsku, w innych miastach po ustaleniu.</p></details><details><summary>Gdzie działacie?</summary><p>Jesteśmy w Warszawie i pracujemy z firmami z całej Polski. Mamy też klientów za granicą, na przykład markę New Orchard z Zurychu. Większość pracy robimy zdalnie.</p></details><details><summary>Z kim pracowaliście?</summary><p>Między innymi z TVN przy programie Amorki, z galami Fight Mode, z marką New Orchard, z klubem PickActive, a także z MAG SHAURMA, MAYA GOLD, Bee Gelato i Bar Gucio.</p></details><details><summary>Jak wygląda współpraca na co dzień?</summary><p>My piszemy, montujemy i publikujemy, Ty akceptujesz. Kontakt jest na WhatsAppie, a co miesiąc dostajesz raport z wynikami. Pliki źródłowe zostają u Ciebie.</p></details><details><summary>Czy podpisuję umowę na rok?</summary><p>Nie. Umowa jest miesięczna i możesz ją zakończyć w dowolnym momencie.</p></details></div>
   </div>
 </section>
 
@@ -1204,6 +1215,33 @@ function Kinetic(root,{drop=false}={}){
   return sys;
 }
 Kinetic($('#foot'));
+/* ===== cennik ===== */
+const PL=[
+  {n:'Design',c:50,j:'za grafikę',z:'Posty, reklamy, okładki, druk',l:['Posty i reklamy','Okładki i banery','Materiały do druku'],why:'Przy serii grafik taniej.'},
+  {n:'Montaż rolki',c:100,j:'za rolkę',z:'Przy stałych zleceniach taniej',l:['Montaż i napisy','Muzyka i dźwięk','Także z Twoich nagrań'],why:'Przy stałych zleceniach taniej.'},
+  {n:'Strona www',c:1000,j:'',z:'Gotowa pod reklamę',l:['Projekt i teksty','Wersja na telefon','Domena i analityka'],why:'Więcej przy sklepie, płatnościach lub kilku językach.'},
+  {n:'Automatyzacje i AI',c:1500,j:'',z:'Mniej ręcznej roboty',l:['AI w procesach firmy','Automatyczne odpowiedzi','Autopilot treści'],why:'Zależy od liczby procesów i systemów.'},
+  {n:'Pełny marketing',c:3000,j:'',z:'Wszystko w jednym miejscu',l:['Social media i wideo','Strona i jej utrzymanie','Grafiki, druk i reklama'],why:'Zależy od kanałów i budżetu reklamy.'}
+];
+const odo=$('#odo'); const cols=[];
+for(let i=0;i<4;i++){ const c=document.createElement('span'); c.className='col'; const s=document.createElement('span'); s.className='strip'; for(let d=0;d<10;d++){const x=document.createElement('span');x.textContent=d;s.appendChild(x);} c.appendChild(s); odo.appendChild(c); cols.push(c); }
+let plan=2; let wybranyPlan='';
+function digitW(){ const t=document.createElement('span'); t.style.cssText='position:absolute;visibility:hidden;white-space:nowrap;letter-spacing:0'; odo.appendChild(t); const w=[]; for(let d=0;d<10;d++){ t.textContent=d; w.push(t.getBoundingClientRect().width); } t.remove(); return w; }
+addEventListener('resize',()=>setPlan(plan,false));
+document.fonts&&document.fonts.ready.then(()=>setPlan(plan,false));
+function setPlan(i,anim=true){ plan=i; const p=PL[i];
+  const s=String(p.c).padStart(4,' ');
+  const dw=digitW();
+  cols.forEach((c,k)=>{ const ch=s[k]; if(ch===' '){ c.classList.add('off'); c.style.width='0'; } else { c.classList.remove('off'); c.style.width=dw[+ch]+'px'; c.firstChild.style.transform=`translateY(${-(+ch)*0.82}em)`; } });
+  $('#pNazwa').textContent=p.n; $('#pZnak').textContent=p.z; $('#pLista').innerHTML=p.l.map(x=>'<li>'+x+'</li>').join('');
+  $('#cenaSr').textContent='od '+p.c+' zł, '+p.n; $('#pJedn').textContent=p.j; $('#pWhy').textContent=p.why; $('#rng').value=i; $('#rng').setAttribute('aria-valuetext',p.n);
+  document.querySelectorAll('#opcje button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.i==i));
+}
+// szerokość kolumn cyfr
+requestAnimationFrame(()=>setPlan(2,false));
+$('#rng').addEventListener('input',e=>setPlan(+e.target.value));
+document.querySelectorAll('#opcje button').forEach(b=>b.onclick=()=>setPlan(+b.dataset.i));
+$('#wezPlan').addEventListener('click',()=>{chosen.indexOf(PL[plan].n)<0&&chosen.push(PL[plan].n);msg();});
 /* ===== tilt cards (zespół) ===== */
 (function(){ if(RM) return; const L=[...document.querySelectorAll('.osoba')];
   L.forEach(el=>{ el.addEventListener('pointermove',e=>{ const r=el.getBoundingClientRect(); const x=(e.clientX-r.left)/r.width-.5, y=(e.clientY-r.top)/r.height-.5; el.style.transition='transform .1s'; el.style.transform=`rotateY(${x*14}deg) rotateX(${-y*14}deg)`; });
