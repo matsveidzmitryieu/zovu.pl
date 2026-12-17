@@ -284,6 +284,22 @@ img,video{display:block;max-width:100%}
 .k5 .inne em{font-style:normal;color:var(--acc);font:900 26px/1 var(--disp);white-space:nowrap}
 .k5 .stopka .firma{margin-top:18px;font-size:13px;color:#8d887d;line-height:1.5}
 .k5 .stopka .firma a{color:inherit}
+/* koperta: cena na rozmowie (17.12) */
+.k5 .wv{background:var(--ink);color:var(--bg);padding-block:clamp(72px,12vw,160px);overflow:hidden}
+.k5 .wv .say{color:#d9d4c9;margin-top:14px;max-width:46ch}
+.k5 .wv .btn{margin-top:30px}
+.w4g{display:grid;gap:60px;align-items:center}@media(min-width:900px){.w4g{grid-template-columns:1fr 1fr}}
+.env{position:relative;width:min(440px,86vw);aspect-ratio:3/2;justify-self:center;margin-top:90px;cursor:pointer;perspective:900px}
+.env .back{position:absolute;inset:0;background:#d63a12;border-radius:10px;z-index:0}
+.env .card{position:absolute;left:6%;right:6%;top:8%;height:84%;background:#F6F4EF;color:#111;border-radius:8px;padding:20px;transition:transform .7s cubic-bezier(.3,1.4,.5,1) .15s;display:flex;flex-direction:column;gap:6px;z-index:1}
+.env .card small{color:#6b675f;font-size:12px}.env .card .kw{font:900 clamp(26px,3.4vw,38px)/1 var(--disp);color:var(--acc);letter-spacing:-.03em}
+.env .front{position:absolute;inset:0;border-radius:10px;z-index:2;pointer-events:none}
+.env .front::after{content:"";position:absolute;left:0;right:0;bottom:0;height:58%;background:var(--acc);clip-path:polygon(0 100%,50% 18%,100% 100%);border-radius:0 0 10px 10px}
+.env .flap{position:absolute;left:0;right:0;top:0;height:62%;background:#ff6a42;clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform .5s,z-index 0s .25s;z-index:3}
+.env .seal{position:absolute;left:50%;top:50%;width:54px;height:54px;margin:-27px;border-radius:50%;background:#111;color:var(--acc);display:grid;place-items:center;font:900 24px var(--disp);z-index:4;transition:opacity .3s}
+.env:hover .flap,.env.open .flap{transform:rotateX(180deg);z-index:0;background:#c9330e}
+.env:hover .seal,.env.open .seal{opacity:0}
+.env:hover .card,.env.open .card{transform:translateY(-62%)}
 .k5 .bezumowy{margin-top:26px;font-weight:700}
 .k5 .duza{font:900 clamp(52px,8.5vw,128px)/.92 var(--disp);letter-spacing:-.04em;min-height:1.9em;display:flex;align-items:flex-end}
 .k5 .duza.in{animation:duza .5s cubic-bezier(.25,1.35,.45,1)}
@@ -906,46 +922,20 @@ img,video{display:block;max-width:100%}
  </div>
 </section>
 <div class="k5">
-<section class="cennik" id="cennik" aria-labelledby="h-cen">
-  <div class="wrap">
-    <h2 class="h2" id="h-cen">Czego potrzebujesz?</h2>
-    <p class="say" style="margin-top:14px">Wybierz usługę. Cenę ustalamy razem na pierwszej, bezpłatnej rozmowie, specjalnie pod Twoją firmę.</p>
-    <div class="cennik-g">
-      <div>
-        <div class="cena" aria-live="polite">
-          <p class="duza" id="pDuza">Strona www</p>
-        </div>
-        <div class="suwak">
-          <label class="sr" for="rng">Usługa</label>
-          <input type="range" id="rng" min="0" max="4" step="1" value="2" aria-valuetext="Strona www">
-          <div class="opcje" id="opcje">
-            <button data-i="0" aria-pressed="false">Design</button>
-            <button data-i="1" aria-pressed="false">Rolka</button>
-            <button data-i="2" aria-pressed="true">Strona www</button>
-            <button data-i="3" aria-pressed="false">Automatyzacje AI</button>
-            <button data-i="4" aria-pressed="false">Pełny marketing</button>
-          </div>
-        </div>
-      </div>
-      <div class="plan">
-        <div>
-          <h3 id="pNazwa" class="sr">Strona www</h3>
-          <p class="znak" id="pZnak"></p>
-          <ul id="pLista"></ul>
-        </div>
-        <div>
-          <div class="naroz"><b>Cena indywidualnie</b><p id="pWhy"></p></div>
-        </div>
-      </div>
-    </div>
-    <a class="btn" href="#kontakt" id="wezPlan">Umów bezpłatną rozmowę</a>
-    <div class="inne">
-      <a href="#kontakt"><span><b>Reklama Meta, Google i TikTok Ads</b><span>Konfiguracja kampanii, odbiorcy, piksel, codzienna opieka. Wycena na rozmowie.</span></span><em>wycena</em></a>
-      <a href="/autopilot/"><span><b>Autopilot treści</b><span>Uruchamiamy w 24 godziny.</span></span><em>zobacz</em></a>
-      <a href="/dla-agencji/"><span><b>Montaż dla agencji</b></span><em>zobacz</em></a>
-    </div>
-    <p class="bezumowy">Bez umowy na rok. Cenę ustalamy na pierwszej rozmowie, indywidualnie.</p>
+<section class="wv w4" id="cennik" aria-labelledby="h-cen">
+ <div class="wrap w4g">
+  <div>
+   <h2 class="h2" id="h-cen">Twoja cena. Szyta na miarę.</h2>
+   <p class="say">Nie mamy cennika dla wszystkich, bo nie robimy wszystkim tego samego. Kwotę ustalamy razem na pierwszej, bezpłatnej rozmowie.</p>
+   <a class="btn" href="https://wa.me/48571795097?text=Cze%C5%9B%C4%87%21%20Chc%C4%99%20um%C3%B3wi%C4%87%20bezp%C5%82atn%C4%85%20rozmow%C4%99%20o%20mojej%20firmie." target="_blank" rel="noopener">Otwórz swoją kopertę</a>
   </div>
+  <div class="env" id="env" aria-hidden="true">
+   <div class="back"></div>
+   <div class="card"><small>ZOVU · wycena</small><p>Dla: <b>Twojej firmy</b></p><p class="kw">Ustalamy razem</p><small>na pierwszej rozmowie</small></div>
+   <div class="front"></div><div class="flap"></div>
+   <div class="seal">Z</div>
+  </div>
+ </div>
 </section>
 
 <section class="sek" id="jak" aria-labelledby="h-jak">
@@ -1006,7 +996,7 @@ img,video{display:block;max-width:100%}
     <p class="kin" id="foot" aria-label="ZOVU"><span class="ln" data-split>ZOVU<span class="dot">.</span></span></p>
     <div class="meta"><span>© 2026 ZOVU sp. z o.o. Agencja marketingu, Warszawa.</span></div>
     <p class="firma">ZOVU spółka z ograniczoną odpowiedzialnością, ul. Przy Dworcu 3 lok. 1, 41-940 Piekary Śląskie · KRS 0001278352 · NIP 4980282942 · REGON 546152566 · <a href="mailto:zovu.pl@gmail.com">zovu.pl@gmail.com</a> · <a href="tel:+48571795097">+48 571 795 097</a></p>
-    <div class="meta" style="margin-top:8px"><a href="/autopilot/">Autopilot</a><a href="/dla-agencji/">Dla agencji</a><a href="/privacypolicy/">Polityka prywatności</a><a href="/terms/">Regulamin</a><a href="/en/" hreflang="en">English</a><a href="/ru/" hreflang="ru">Русский</a></div>
+    <div class="meta" style="margin-top:8px"><a href="/autopilot/">Autopilot</a><a href="/dla-agencji/">Dla agencji</a><a href="/privacypolicy/">Polityka prywatności</a><a href="#" id="ckSet">Ustawienia cookies</a><a href="/terms/">Regulamin</a><a href="/en/" hreflang="en">English</a><a href="/ru/" hreflang="ru">Русский</a></div>
   </div>
 </footer>
 
@@ -1152,27 +1142,8 @@ function Kinetic(root,{drop=false}={}){
   return sys;
 }
 Kinetic($('#foot'));
-/* ===== cennik ===== */
-const PL=[
-  {n:'Design',z:'Posty, reklamy, okładki, druk',l:['Posty i reklamy','Okładki i banery','Materiały do druku'],why:'Wyceniamy po rozmowie, przy serii grafik taniej.'},
-  {n:'Montaż rolki',z:'Przy stałych zleceniach taniej',l:['Montaż i napisy','Muzyka i dźwięk','Także z Twoich nagrań'],why:'Przy stałych zleceniach taniej.'},
-  {n:'Strona www',z:'Gotowa pod reklamę',l:['Projekt i teksty','Wersja na telefon','Domena i analityka'],why:'Zależy od liczby podstron, sklepu i płatności.'},
-  {n:'Automatyzacje i AI',z:'Mniej ręcznej roboty',l:['AI w procesach firmy','Automatyczne odpowiedzi','Autopilot treści'],why:'Zależy od liczby procesów i systemów.'},
-  {n:'Pełny marketing',z:'Wszystko w jednym miejscu',l:['Social media i wideo','Strona i jej utrzymanie','Grafiki, druk i reklama'],why:'Zależy od kanałów i budżetu reklamy.'}
-];
-let plan=2; let wybranyPlan='';
-addEventListener('resize',()=>setPlan(plan,false));
-document.fonts&&document.fonts.ready.then(()=>setPlan(plan,false));
-function setPlan(i,anim=true){ plan=i; const p=PL[i];
-  $('#pNazwa').textContent=p.n; $('#pZnak').textContent=p.z; $('#pLista').innerHTML=p.l.map(x=>'<li>'+x+'</li>').join('');
-  const D=$('#pDuza'); if(anim&&!RM){D.classList.remove('in');void D.offsetWidth;D.classList.add('in');} D.textContent=p.n; $('#pWhy').textContent=p.why; $('#rng').value=i; $('#rng').setAttribute('aria-valuetext',p.n);
-  document.querySelectorAll('#opcje button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.i==i));
-}
-// szerokość kolumn cyfr
-requestAnimationFrame(()=>setPlan(2,false));
-$('#rng').addEventListener('input',e=>setPlan(+e.target.value));
-document.querySelectorAll('#opcje button').forEach(b=>b.onclick=()=>setPlan(+b.dataset.i));
-$('#wezPlan').addEventListener('click',()=>{chosen.indexOf(PL[plan].n)<0&&chosen.push(PL[plan].n);msg();});
+/* ===== koperta ===== */
+(function(){const e=document.getElementById('env');e.addEventListener('click',()=>e.classList.toggle('open'));new IntersectionObserver(x=>x.forEach(y=>{if(y.isIntersecting)setTimeout(()=>e.classList.add('open'),700)}),{threshold:.6}).observe(e)})();
 /* ===== tilt cards (zespół) ===== */
 (function(){ if(RM) return; const L=[...document.querySelectorAll('.osoba')];
   L.forEach(el=>{ el.addEventListener('pointermove',e=>{ const r=el.getBoundingClientRect(); const x=(e.clientX-r.left)/r.width-.5, y=(e.clientY-r.top)/r.height-.5; el.style.transition='transform .1s'; el.style.transform=`rotateY(${x*14}deg) rotateX(${-y*14}deg)`; });
@@ -1210,7 +1181,8 @@ msg();
  function save(v){try{localStorage.setItem('ck',v)}catch(e){}b.hidden=true}
  if(k==='1')clarity();else if(k!=='0')setTimeout(function(){b.hidden=false},1200);
  document.getElementById('zTak').onclick=function(){save('1');gtag('consent','update',{analytics_storage:'granted'});clarity()};
- document.getElementById('zNie').onclick=function(){save('0')};
+ document.getElementById('zNie').onclick=function(){var was=k==='1'||(function(){try{return localStorage.getItem('ck')==='1'}catch(e){return false}})();save('0');gtag('consent','update',{analytics_storage:'denied'});if(window.clarity)window.clarity('consent',false);document.cookie.split(';').forEach(function(c){var n=c.split('=')[0].trim();if(/^(_ga|_clck|_clsk|CLID|MUID)/.test(n)){document.cookie=n+'=;expires=Thu, 01 Jan 1970 00:00:00 GMT;path=/;domain=.'+location.hostname.replace(/^www\./,'');document.cookie=n+'=;expires=Thu, 01 Jan 1970 00:00:00 GMT;path=/'}})};
+ document.getElementById('ckSet').onclick=function(e){e.preventDefault();b.hidden=false};
  /* zdarzenia: kontakt = lead */
  document.addEventListener('click',function(e){
   var a=e.target.closest('a');if(!a)return;var h=a.getAttribute('href')||'',sec=(a.closest('section,header,footer,.dock')||{}).id||(a.closest('header')?'menu':a.closest('.dock')?'dock':'');
