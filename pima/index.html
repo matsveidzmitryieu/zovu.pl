@@ -132,7 +132,7 @@ button:disabled{opacity:.35;cursor:default}
     </div>
     <div class="panel">
       <div class="tabs" role="tablist">
-        <button class="sel" data-p="blat" role="tab">Blat</button><button data-p="obr" role="tab">Obróbka</button><button data-p="stel" role="tab">Stelaż</button>
+        <button class="sel" data-p="blat" role="tab">Blat</button><button data-p="obr" role="tab">Obróbka</button><button data-p="stel" role="tab">Stelaż</button><button data-p="nb" role="tab">Na biurku</button>
       </div>
       <div class="pane sel" id="p-blat">
         <div class="row"><div class="lb">Dekor <b id="nDek"></b></div><div class="sw" data-set="dekor" role="radiogroup" aria-label="Dekor blatu"></div></div>
@@ -151,9 +151,9 @@ button:disabled{opacity:.35;cursor:default}
           <button data-v="1" class="sel" role="radio">Jeden, z prawej</button><button data-v="2" role="radio">Dwa, po obu stronach</button></div></div>
         <div class="row"><div class="lb">Mediaport w blacie</div><div class="seg" data-set="med" role="radiogroup" aria-label="Mediaport">
           <button data-v="0" class="sel" role="radio">Brak</button><button data-v="g" role="radio">Gniazdo potrójne</button><button data-v="i" role="radio">Ładowarka indukcyjna</button></div>
+          <div class="seg sub" id="gpRow" data-set="gp" role="radiogroup" aria-label="Miejsce w blacie"><button data-v="L" role="radio">Z lewej</button><button data-v="S" role="radio">Na środku</button><button data-v="P" class="sel" role="radio">Z prawej</button></div>
           <div id="gnRows" class="sub">
           <div class="seg" data-set="gk" role="radiogroup" aria-label="Kolor gniazda"><button data-v="c" class="sel" role="radio">Czarne</button><button data-v="b" role="radio">Białe</button></div>
-          <div class="seg" data-set="gp" role="radiogroup" aria-label="Miejsce gniazda"><button data-v="L" role="radio">Z lewej</button><button data-v="S" role="radio">Na środku</button><button data-v="P" class="sel" role="radio">Z prawej</button></div>
           <p class="spec">3 gniazda 230V, USB-A i USB-C. Wysuwa się z blatu, po pracy chowa się równo z blatem.</p></div></div>
         <div class="list">
           <button class="it tg" data-t="forbo" aria-pressed="false"><span class="tx"><b>Mata Forbo wklejona w blat</b><small>Linoleum meblowe we frezowanej kieszeni, równo z blatem</small></span><span class="sw2"></span></button>
@@ -164,9 +164,18 @@ button:disabled{opacity:.35;cursor:default}
       <div class="pane" id="p-stel">
         <div class="row"><div class="lb">Kolor <b id="nRam"></b></div><div class="sw" data-set="rama" role="radiogroup" aria-label="Kolor stelaża"></div></div>
         <div class="list">
-          <button class="it tg" data-t="pc" aria-pressed="false"><span class="tx"><b>Uchwyt na komputer</b><small>Obudowa PC zawieszona pod blatem, przy nodze stelaża. Podłoga zostaje wolna, komputer jedzie w górę razem z biurkiem</small></span><span class="sw2"></span></button>
+          <button class="it tg" data-t="pc" aria-pressed="false"><span class="tx"><b>Uchwyt na komputer</b><small>W kolorze stelaża. Podłoga zostaje wolna, komputer jedzie w górę razem z biurkiem</small></span><span class="sw2"></span></button>
+          <div class="seg sub" id="psRow" data-set="ps" role="radiogroup" aria-label="Strona uchwytu"><button data-v="L" role="radio">Przy lewej nodze</button><button data-v="P" class="sel" role="radio">Przy prawej nodze</button></div>
         </div>
         <p class="spec" id="nStel"></p>
+      </div>
+      <div class="pane" id="p-nb">
+        <div class="row"><div class="lb">Monitory</div><div class="seg" data-set="mon" role="radiogroup" aria-label="Monitory">
+          <button data-v="0" class="sel" role="radio">Brak</button><button data-v="1" role="radio">1</button><button data-v="2" role="radio">2</button><button data-v="3" role="radio">3</button></div></div>
+        <div class="list">
+          <button class="it tg" data-t="klaw" aria-pressed="false"><span class="tx"><b>Klawiatura i mysz</b></span><span class="sw2"></span></button>
+          <button class="it tg" data-t="laptop" aria-pressed="false"><span class="tx"><b>Laptop</b></span><span class="sw2"></span></button>
+        </div>
       </div>
       <a class="send" id="sumMail" href="#">Wyślij swój zestaw</a>
     </div>
@@ -176,10 +185,10 @@ button:disabled{opacity:.35;cursor:default}
 <script>
 const DEK=[['D1','Dekor 1'],['D2','Dekor 2'],['D3','Dekor 3'],['D4','Dekor 4'],['D5','Dekor 5'],['D6','Dekor 6'],['FD','Fornir dąb naturalny'],['FO','Fornir orzech amerykański']];
 const RAM=[['czarny','Czarny','#1d1d1d'],['bialy','Biały','#f4f4f2']];
-const st={dekor:'D1',w:'140',d:'70',nar:'p',pt:'0',pn:'1',med:'0',gk:'c',gp:'P',forbo:false,led:false,podc:false,pc:false,rama:'czarny'};
+const st={dekor:'D1',w:'140',d:'70',nar:'p',pt:'0',pn:'1',med:'0',gk:'c',gp:'P',forbo:false,led:false,podc:false,pc:false,ps:'P',rama:'czarny',mon:'0',klaw:false,laptop:false};
 const $=(s,r=document)=>[...r.querySelectorAll(s)],stage=document.getElementById('stage'),end=stage.querySelector('.end');
 const pool={};
-function layer(src,cls,parent){if(pool[src])return pool[src];const i=new Image();i.className='sc '+cls;i.alt='';i.decoding='async';i.src='img/'+src+'.webp';
+function layer(src,cls,parent){if(pool[src])return pool[src];const i=new Image();i.className='sc '+cls;i.alt='';i.decoding='async';i.src='img/'+src+'.webp?v=9';
   if(parent)document.getElementById(parent).append(i);else end.before(i);return pool[src]=i}
 function fadeTo(group,src,cls){const g=document.getElementById(group),nxt=layer(src,cls,group);g.dataset.want=src;if(nxt.classList.contains('on'))return;
   const z=+(g.dataset.z||10)+1;g.dataset.z=z;nxt.style.zIndex=z;
@@ -199,12 +208,17 @@ function render(){
   if(forn&&st.d!=='80')fix('d','80');
   document.querySelector('[data-set=d] [data-v="70"]').disabled=forn;
   const pc=document.getElementById('podc');pc.disabled=!forn;if(!forn&&st.podc){st.podc=false;pc.classList.remove('sel')}
-  st.prz=st.pt==='0'?'0':st.pt+st.pn;document.getElementById('pnRow').hidden=st.pt==='0';document.getElementById('gnRows').hidden=st.med!=='g';
+  st.prz=st.pt==='0'?'0':st.pt+st.pn;document.getElementById('pnRow').hidden=st.pt==='0';document.getElementById('gnRows').hidden=st.med!=='g';document.getElementById('gpRow').hidden=st.med==='0';document.getElementById('psRow').hidden=!st.pc;
+  const gb=b=>document.querySelector(`[data-set=gp] [data-v="${b}"]`),blk={P:st.med==='g'&&st.pt==='p',L:st.med==='g'&&st.pt==='p'&&st.pn==='2'};
+  ['L','P'].forEach(k=>gb(k).disabled=blk[k]);if(blk[st.gp])fix('gp','S');
   const WD=st.w+st.d,shape=st.nar==='r'?'r':'p';
   fadeTo('gS','shd_'+WD,'lay shdk');fadeTo('gR','rama_'+st.rama+'_'+st.w+(st.nar==='r'?'_r':''),'lay');fadeTo('gT','top_'+st.dekor+'_'+shape+'_'+WD,'lay');
-  const ovs={otw_R:['o1','o2'].includes(st.prz),otw_L:st.prz==='o2',prz_R:['p1','p2'].includes(st.prz),prz_L:st.prz==='p2',lad:st.med==='i',forbo:st.forbo,pc:st.pc};
+  const ovs={otw_R:['o1','o2'].includes(st.prz),otw_L:st.prz==='o2',prz_R:['p1','p2'].includes(st.prz),prz_L:st.prz==='p2',forbo:st.forbo};
+  ['L','S','P'].forEach(p=>ovs['lad_'+p]=st.med==='i'&&st.gp===p);['L','P'].forEach(p=>['c','b'].forEach(k=>ovs['pc_'+p+'_'+k]=st.pc&&st.ps===p&&(st.rama==='bialy'?'b':'c')===k));
   ['c','b'].forEach(k=>['L','S','P'].forEach(p=>ovs['gn_'+k+'_'+p]=st.med==='g'&&st.gk===k&&st.gp===p));
-  ['120','140','160','180'].forEach(w=>['70','80'].forEach(d=>{const t=w+d;Object.keys(ovs).forEach(k=>show('ov_'+k+'_'+t,k==='pc'?'ov pcl':'ov',t===WD&&ovs[k]));show('led_'+t,'ov led ledl',t===WD&&st.led)}));
+  ['120','140','160','180'].forEach(w=>['70','80'].forEach(d=>{const t=w+d;Object.keys(ovs).forEach(k=>show('ov_'+k+'_'+t,k.startsWith('pc')?'ov pcl':'ov',t===WD&&ovs[k]));show('led_'+t,'ov led ledl',t===WD&&st.led)}));
+  ['mon1','mon2','mon3'].forEach(g=>{show('sh_'+g,'ax shd',st.mon===g.slice(3));show('col_'+g,'ax',st.mon===g.slice(3))});
+  ['klaw','laptop'].forEach(k=>{show('sh_'+k,'ax shd',st[k]);show('col_'+k,'ax',st[k])});
   document.getElementById('nDek').textContent=nm(st.dekor);
   document.getElementById('nRam').textContent=rn(st.rama);
   const stel=forn?'SELECT':'CORE';
@@ -212,8 +226,8 @@ function render(){
    ?'<b>SELECT</b> — do blatów fornirowanych: trzykolumnowy, dwusilnikowy, 38 mm/s, pilot z wyświetlaczem i pamięcią 3 pozycji, antykolizja żyroskopowa, skrzynka pod blatem, stopy 740 mm, udźwig 100 kg, gwarancja 5 lat. Na zdjęciu poglądowo stelaż CORE.'
    :'<b>CORE</b> — dwukolumnowy, dwusilnikowy, 30 mm/s, pilot z wyświetlaczem i pamięcią 3 pozycji, antykolizja żyroskopowa, bez skrzynki kontrolnej, stopy 580 mm, udźwig 100 kg, gwarancja 5 lat.';
   document.getElementById('tag').textContent=nm(st.dekor)+' · '+st.w+'×'+st.d+' cm';
-  const obr=[st.nar==='r'?'narożniki R80':'',st.prz!=='0'?PRZ[st.prz]:'',MED[st.med]+(st.med==='g'?' ('+(st.gk==='c'?'czarne':'białe')+', '+{L:'z lewej',S:'na środku',P:'z prawej'}[st.gp]+')':''),st.forbo?'mata Forbo':'',st.led?'podświetlenie LED':'',st.podc?'podcięcie':''].filter(Boolean);
-  const body='woodRISE Light — mój zestaw\nBlat: '+nm(st.dekor)+', '+st.w+'×'+st.d+' cm, 25 mm\nObróbka: '+(obr.join(', ')||'brak')+'\nStelaż: '+stel+', '+rn(st.rama).toLowerCase()+(st.pc?', uchwyt na komputer':'');
+  const obr=[st.nar==='r'?'narożniki R80':'',st.prz!=='0'?PRZ[st.prz]:'',MED[st.med]+(st.med!=='0'?' ('+(st.med==='g'?(st.gk==='c'?'czarne':'białe')+', ':'')+{L:'z lewej',S:'na środku',P:'z prawej'}[st.gp]+')':''),st.forbo?'mata Forbo':'',st.led?'podświetlenie LED':'',st.podc?'podcięcie':''].filter(Boolean);
+  const body='woodRISE Light — mój zestaw\nBlat: '+nm(st.dekor)+', '+st.w+'×'+st.d+' cm, 25 mm\nObróbka: '+(obr.join(', ')||'brak')+'\nStelaż: '+stel+', '+rn(st.rama).toLowerCase()+(st.pc?', uchwyt na komputer przy '+(st.ps==='L'?'lewej':'prawej')+' nodze':'');
   document.getElementById('sumMail').href='mailto:zovu.pl@gmail.com?subject='+encodeURIComponent('woodRISE Light — mój zestaw')+'&body='+encodeURIComponent(body);
 }
 $('[role=radiogroup]').forEach(box=>box.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;fix(box.dataset.set,b.dataset.v);render()}));
