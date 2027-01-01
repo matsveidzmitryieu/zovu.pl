@@ -17,12 +17,6 @@
 <link rel="icon" href="/favicon.png" type="image/png" sizes="48x48">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <style>
-@font-face{font-family:'Inter Tight';font-weight:100 900;font-display:swap;src:url(/fonts/intertight-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
-@font-face{font-family:'Inter Tight';font-weight:100 900;font-display:swap;src:url(/fonts/intertight-pl.woff2) format('woff2');unicode-range:U+0104-0107,U+0118-0119,U+0141-0144,U+015A-015B,U+0179-017C}
-@font-face{font-family:'Inter';font-weight:100 900;font-display:swap;src:url(/fonts/inter-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
-@font-face{font-family:'Inter';font-weight:100 900;font-display:swap;src:url(/fonts/inter-pl.woff2) format('woff2');unicode-range:U+0104-0107,U+0118-0119,U+0141-0144,U+015A-015B,U+0179-017C}
-@font-face{font-family:'Instrument Serif';font-style:italic;font-weight:400;font-display:swap;src:url(/fonts/instrument-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
-@font-face{font-family:'Instrument Serif';font-style:italic;font-weight:400;font-display:swap;src:url(/fonts/instrument-pl.woff2) format('woff2');unicode-range:U+0104-0107,U+0118-0119,U+0141-0144,U+015A-015B,U+0179-017C}
 :root{
   --bg:#F6F4EF;--ink:#111;--acc:#FF4A1C;--sand:#E8E3D8;--sand2:#DCD6C9;--muted:#6B675F;
   --disp:'Inter Tight',system-ui,sans-serif;--txt:'Inter',system-ui,sans-serif;--serif:'Instrument Serif',Georgia,serif;
@@ -34,6 +28,7 @@ body{background:var(--bg);color:var(--ink);font:400 15px/1.4 var(--txt);-webkit-
 a{color:inherit;text-decoration:none}
 img{display:block;max-width:100%}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+button:disabled{opacity:.35;cursor:default}
 :focus-visible{outline:2px solid var(--acc);outline-offset:3px}
 
 .app{min-height:100svh;display:flex;flex-direction:column}
@@ -42,49 +37,58 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;-webki
 .bar h1{font:800 17px/1 var(--disp);letter-spacing:-.02em}
 .bar h1 em{font:400 17px/1 var(--serif);font-style:italic;color:var(--muted);letter-spacing:0;margin-left:6px}
 
-.stage{position:relative;width:100%;aspect-ratio:1;max-height:45svh;overflow:hidden;background:var(--sand2);isolation:isolate}
+.stage{position:relative;width:100%;aspect-ratio:1;max-height:40svh;overflow:hidden;background:var(--sand2);isolation:isolate}
 .stage .sc{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none;user-select:none;-webkit-user-drag:none}
 .grp{position:absolute;inset:0}
 #gR{z-index:1}#gT{z-index:2}
-.lay{opacity:0;transition:opacity .5s ease}
+.lay{opacity:0;transition:opacity .45s ease}
 .lay.on{opacity:1}.lay.prev{opacity:1;transition:none}
-.ax{z-index:3;opacity:0;visibility:hidden}
+.ov,.ax{z-index:3;opacity:0;visibility:hidden}
+.ax{z-index:4}
 .shd{mix-blend-mode:multiply}
+.ov.on{visibility:visible;animation:fade .35s ease forwards}
+.ov.off{visibility:visible;animation:fade .25s ease reverse forwards}
+@keyframes fade{from{opacity:0}to{opacity:1}}
 .ax.on{visibility:visible;animation:wjazd .8s var(--e) forwards}
 .ax.off{visibility:visible;animation:wyjazd .3s ease forwards}
 @keyframes wjazd{0%{opacity:0;transform:translateY(-3.5%) scale(1.035)}60%{opacity:1}100%{opacity:1;transform:none}}
 @keyframes wyjazd{0%{opacity:1;transform:none}100%{opacity:0;transform:translateY(-1.5%) scale(1.01)}}
+.tag{position:absolute;left:10px;bottom:10px;z-index:6;background:var(--bg);border-radius:999px;padding:6px 12px;font-size:12.5px;font-weight:600}
 
-.panel{padding:12px 16px 16px;display:flex;flex-direction:column;gap:12px}
-.row .lb{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px;font-size:13px;color:var(--muted)}
-.row .lb b{color:var(--ink);font-weight:600}
-.sw{display:flex;gap:10px;overflow-x:auto;scrollbar-width:none;padding:4px 2px;margin:-4px -2px}
-.sw::-webkit-scrollbar{display:none}
-.sw button{flex:none;width:40px;height:40px;border-radius:50%;background-size:cover;background-position:center;box-shadow:inset 0 0 0 1px rgba(17,17,17,.12);outline:2px solid transparent;outline-offset:3px;transition:outline-color .2s,transform .3s cubic-bezier(.3,1.6,.5,1)}
+.panel{padding:10px 16px 16px;display:flex;flex-direction:column;gap:12px}
+.tabs{display:flex;gap:4px;background:var(--sand);border-radius:999px;padding:3px}
+.tabs button{flex:1;height:34px;border-radius:999px;font-size:13.5px;font-weight:600;color:var(--muted);transition:background .2s,color .2s}
+.tabs button.sel{background:var(--ink);color:var(--bg)}
+.pane{display:none;flex-direction:column;gap:12px}
+.pane.sel{display:flex}
+.row .lb{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:6px;font-size:13px;color:var(--muted)}
+.row .lb b{color:var(--ink);font-weight:600;text-align:right}
+.sw{display:flex;flex-wrap:wrap;gap:10px;padding:3px 2px}
+.sw button{flex:none;width:38px;height:38px;border-radius:50%;background-size:cover;background-position:center;box-shadow:inset 0 0 0 1px rgba(17,17,17,.12);outline:2px solid transparent;outline-offset:3px;transition:outline-color .2s,transform .3s cubic-bezier(.3,1.6,.5,1)}
 .sw button:active{transform:scale(.9)}
 .sw button.sel{outline-color:var(--ink)}
+.sw .gap{width:1px;background:var(--sand2);margin:4px 2px}
 .seg{display:flex;background:var(--sand);border-radius:999px;padding:3px}
-.seg button{flex:1;height:36px;border-radius:999px;font-weight:600;font-size:14px;transition:background .2s,color .2s}
+.seg button{flex:1;min-height:34px;border-radius:999px;font-weight:600;font-size:13.5px;padding:0 6px;transition:background .2s,color .2s}
 .seg button.sel{background:var(--ink);color:var(--bg)}
 .chips{display:flex;flex-wrap:wrap;gap:6px}
 .chips button{height:34px;padding:0 13px;border-radius:999px;background:var(--sand);font-size:13.5px;font-weight:500;transition:background .2s,color .2s}
 .chips button.sel{background:var(--ink);color:var(--bg)}
-.send{display:flex;align-items:center;justify-content:center;height:50px;border-radius:999px;background:var(--acc);color:#111;font:700 15px/1 var(--txt);margin-top:2px;transition:transform .2s}
+.note{font-size:12.5px;color:var(--muted)}
+.send{display:flex;align-items:center;justify-content:center;height:50px;border-radius:999px;background:var(--acc);color:#111;font:700 15px/1 var(--txt);transition:transform .2s}
 .send:active{transform:scale(.97)}
 .foot{font-size:11.5px;color:var(--muted);text-align:center;padding:0 16px 14px}
 
 @media (min-width:900px){
   body{overflow:hidden}
   .app{height:100svh}
-  .main{flex:1;min-height:0;display:flex;gap:28px;padding:0 28px 20px;align-items:center;justify-content:center}
-  .stage{width:auto;height:100%;max-width:calc(100vw - 420px);border-radius:18px}
-  .panel{width:340px;flex:none;padding:0;gap:22px}
-  .sw{flex-wrap:wrap;overflow:visible}
-  .stage{max-height:none}
+  .main{flex:1;min-height:0;display:flex;gap:28px;padding:0 28px 14px;align-items:center;justify-content:center}
+  .stage{width:auto;height:100%;max-height:none;max-width:calc(100vw - 440px);border-radius:18px}
+  .panel{width:360px;flex:none;padding:0;gap:16px;max-height:100%;overflow:auto}
   .bar{padding:16px 28px}
   .foot{padding:0 0 8px}
 }
-@media (prefers-reduced-motion:reduce){.lay{transition:none}.ax.on{animation:none;opacity:1}.ax.off{animation:none}}
+@media (prefers-reduced-motion:reduce){.lay{transition:none}.ax.on,.ov.on{animation:none;opacity:1}.ax.off,.ov.off{animation:none}}
 </style>
 </head>
 <body>
@@ -99,63 +103,105 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;-webki
       <div class="grp" id="gR"></div>
       <div class="grp" id="gT"></div>
       <span class="end"></span>
+      <span class="tag" id="tag" aria-live="polite"></span>
     </div>
     <div class="panel">
-      <div class="row"><div class="lb">Blat <b id="nDek"></b></div><div class="sw" data-set="dekor" role="radiogroup" aria-label="Dekor blatu"></div></div>
-      <div class="row"><div class="lb">Stelaż <b id="nRam"></b></div><div class="sw" data-set="rama" role="radiogroup" aria-label="Kolor stelaża"></div></div>
-      <div class="row"><div class="lb">Monitory</div>
-        <div class="seg" data-set="mon" role="radiogroup" aria-label="Liczba monitorów">
-          <button data-v="0" class="sel" role="radio" aria-checked="true">0</button><button data-v="1" role="radio" aria-checked="false">1</button><button data-v="2" role="radio" aria-checked="false">2</button><button data-v="3" role="radio" aria-checked="false">3</button>
-        </div></div>
-      <div class="row"><div class="lb">Na blacie</div>
-        <div class="chips">
+      <div class="tabs" role="tablist">
+        <button class="sel" data-p="blat" role="tab">Blat</button><button data-p="obr" role="tab">Obróbka</button><button data-p="stel" role="tab">Stelaż</button><button data-p="sprz" role="tab">Na biurku</button>
+      </div>
+      <div class="pane sel" id="p-blat">
+        <div class="row"><div class="lb">Dekor <b id="nDek"></b></div><div class="sw" data-set="dekor" role="radiogroup" aria-label="Dekor blatu"></div></div>
+        <div class="row"><div class="lb">Szerokość</div><div class="seg" data-set="w" role="radiogroup" aria-label="Szerokość blatu">
+          <button data-v="120" role="radio">120</button><button data-v="140" class="sel" role="radio">140</button><button data-v="160" role="radio">160</button><button data-v="180" role="radio">180</button></div></div>
+        <div class="row"><div class="lb">Głębokość</div><div class="seg" data-set="d" role="radiogroup" aria-label="Głębokość blatu">
+          <button data-v="70" class="sel" role="radio">70 cm</button><button data-v="80" role="radio">80 cm</button></div></div>
+        <p class="note">Grubość blatu 25 mm · obrzeże 2 mm</p>
+      </div>
+      <div class="pane" id="p-obr">
+        <div class="row"><div class="lb">Narożniki</div><div class="seg" data-set="nar" role="radiogroup" aria-label="Narożniki">
+          <button data-v="p" class="sel" role="radio">Proste</button><button data-v="r" role="radio">Zaokrąglone R80</button></div></div>
+        <div class="row"><div class="lb">Otwory Ø80 <b id="nOtw">brak</b></div><div class="seg" data-set="otw" role="radiogroup" aria-label="Otwory na kable">
+          <button data-v="0" class="sel" role="radio">0</button><button data-v="1" role="radio">1</button><button data-v="2" role="radio">2</button><button data-v="3" role="radio">3</button></div></div>
+        <div class="row"><div class="lb">Przepust prostokątny</div><div class="seg" data-set="prz" role="radiogroup" aria-label="Przepust prostokątny">
+          <button data-v="0" class="sel" role="radio">Brak</button><button data-v="L" role="radio">Lewy</button><button data-v="R" role="radio">Prawy</button></div></div>
+        <div class="row"><div class="lb">Dodatkowo</div><div class="chips">
+          <button class="tg" data-t="lez" aria-pressed="false">Łezka</button>
+          <button class="tg" data-t="forbo" aria-pressed="false">Mata Forbo</button>
+          <button class="tg" data-t="podc" aria-pressed="false" id="podc">Podcięcie blatu</button></div></div>
+      </div>
+      <div class="pane" id="p-stel">
+        <div class="row"><div class="lb">Kolor <b id="nRam"></b></div><div class="sw" data-set="rama" role="radiogroup" aria-label="Kolor stelaża"></div></div>
+        <p class="note" id="nStel"></p>
+      </div>
+      <div class="pane" id="p-sprz">
+        <div class="row"><div class="lb">Monitory</div><div class="seg" data-set="mon" role="radiogroup" aria-label="Liczba monitorów">
+          <button data-v="0" class="sel" role="radio">0</button><button data-v="1" role="radio">1</button><button data-v="2" role="radio">2</button><button data-v="3" role="radio">3</button></div></div>
+        <div class="row"><div class="lb">Na blacie</div><div class="chips">
           <button class="tg" data-t="laptop" aria-pressed="false">Laptop</button>
           <button class="tg" data-t="klaw" aria-pressed="false">Klawiatura</button>
-          <button class="tg" data-t="mata" aria-pressed="false">Mata</button>
-          <button class="tg" data-t="przelotka" aria-pressed="false">Przelotka</button>
-        </div></div>
+          <button class="tg" data-t="mata" aria-pressed="false">Podkładka filcowa</button></div></div>
+      </div>
       <a class="send" id="sumMail" href="#">Wyślij swój zestaw</a>
     </div>
   </main>
-  <p class="foot">Przygotowane przez ZOVU · dekory Egger poglądowo</p>
+  <p class="foot">Przygotowane przez ZOVU dla Modurise</p>
 </div>
 <script>
-const DEK=[['H1385','Dąb Casella'],['H1714','Orzech Lincoln'],['H1180','Dąb Halifax'],['H3303','Dąb Hamilton'],['H1318','Dąb Wild'],['H1145','Dąb Bardolino'],['F186','Beton Chicago'],['W1000','Biały Premium'],['U999','Czarny']];
-const RAM=[['czarny','Czarny','#1d1d1d'],['bialy','Biały','#fbfbf9'],['antracyt','Antracyt','#3b3e42'],['srebrny','Srebrny','#b9bbbf']];
-const ACC=['mata','przelotka','mon1','mon2','mon3','laptop','klaw'];
-const st={dekor:'H1385',rama:'czarny',mon:'0',laptop:false,klaw:false,mata:false,przelotka:false};
+const DEK=[['D1','Dekor 1'],['D2','Dekor 2'],['D3','Dekor 3'],['D4','Dekor 4'],['D5','Dekor 5'],['D6','Dekor 6'],['FD','Fornir dąb naturalny'],['FO','Fornir orzech amerykański']];
+const SHAPES=['p','r','l','rl'];
+const RAM=[['czarny','Czarny','#1d1d1d'],['bialy','Biały','#f4f4f2']];
+const OV=['forbo','otw_L','otw_R','media','prz_L','prz_R'];
+const ACC=['mata','mon1','mon2','mon3','laptop','klaw'];
+const st={dekor:'D1',w:'140',d:'70',nar:'p',otw:'0',prz:'0',lez:false,forbo:false,podc:false,rama:'czarny',mon:'0',laptop:false,klaw:false,mata:false};
 const $=(s,r=document)=>[...r.querySelectorAll(s)],stage=document.getElementById('stage');
-const mk=(cls,src,d={})=>{const i=new Image();i.className='sc '+cls;i.alt='';i.decoding='async';i.src=src;Object.assign(i.dataset,d);return i};
+const mk=(cls,src,d={})=>{const i=new Image();i.className='sc '+cls;i.alt='';i.decoding='async';Object.assign(i.dataset,d);i.dataset.src=src;return i};
+const load=i=>{if(!i.src)i.src=i.dataset.src};
 RAM.forEach(([c])=>document.getElementById('gR').append(mk('lay','img/rama_'+c+'.webp',{k:'rama',v:c})));
-DEK.forEach(([c])=>document.getElementById('gT').append(mk('lay','img/top_'+c+'.webp',{k:'top',v:c})));
+DEK.forEach(([c])=>SHAPES.forEach(s=>document.getElementById('gT').append(mk('lay','img/top_'+c+'_'+s+'.webp',{k:'top',v:c+'_'+s}))));
 const end=stage.querySelector('.end');
+OV.forEach(g=>end.before(mk('ov','img/ov_'+g+'.webp',{g})));
 ACC.forEach(g=>{end.before(mk('ax shd','img/sh_'+g+'.webp',{g}));end.before(mk('ax','img/col_'+g+'.webp',{g}))});
-const sw=(set,list,bg)=>{const box=document.querySelector(`[data-set=${set}]`);list.forEach((x,i)=>{const b=document.createElement('button');b.dataset.v=x[0];b.setAttribute('role','radio');b.setAttribute('aria-checked',!i);b.setAttribute('aria-label',x[1]);b.title=x[1];if(!i)b.classList.add('sel');b.style.background=bg(x);box.append(b)})};
+$('.sc[data-src]').forEach(i=>{if(!i.dataset.k||i.dataset.k==='rama'||i.dataset.v===st.dekor+'_p')load(i)});
+setTimeout(()=>$('.sc[data-src]').forEach(load),1500);
+const sw=(set,list,bg)=>{const box=document.querySelector(`[data-set=${set}]`);list.forEach((x,i)=>{if(x[0]==='FD'){const g=document.createElement('span');g.className='gap';box.append(g)}const b=document.createElement('button');b.dataset.v=x[0];b.setAttribute('role','radio');b.setAttribute('aria-label',x[1]);b.title=x[1];if(!i)b.classList.add('sel');b.style.background=bg(x);box.append(b)})};
 sw('dekor',DEK,x=>`center/cover url(img/dek_${x[0]}.jpg)`);sw('rama',RAM,x=>x[2]);
 function swap(kind,v){
   const els=$(`.lay[data-k="${kind}"]`),cur=els.find(e=>e.classList.contains('on')),nxt=els.find(e=>e.dataset.v===v);
-  if(cur===nxt)return;const p=nxt.parentNode,z=+(p.dataset.z||10)+1;p.dataset.z=z;
-  if(cur){cur.classList.remove('on');cur.classList.add('prev');setTimeout(()=>{if(!cur.classList.contains('on'))cur.classList.remove('prev')},560)}
+  if(!nxt||cur===nxt)return;load(nxt);const p=nxt.parentNode,z=+(p.dataset.z||10)+1;p.dataset.z=z;
+  if(cur){cur.classList.remove('on');cur.classList.add('prev');setTimeout(()=>{if(!cur.classList.contains('on'))cur.classList.remove('prev')},520)}
   nxt.style.zIndex=z;nxt.classList.remove('prev');void nxt.offsetWidth;nxt.classList.add('on');
 }
-function showGroup(g,on){$(`.ax[data-g="${g}"]`).forEach(el=>{const was=el.classList.contains('on');
+function show(sel,on){$(sel).forEach(el=>{load(el);const was=el.classList.contains('on');
   if(on&&!was){el.classList.remove('off');void el.offsetWidth;el.classList.add('on')}
   if(!on&&was){el.classList.remove('on');el.classList.add('off');el.addEventListener('animationend',()=>{if(el.classList.contains('off'))el.classList.remove('off')},{once:true})}})}
 const nm=c=>DEK.find(d=>d[0]===c)[1],rn=c=>RAM.find(r=>r[0]===c)[1];
+const OTW={'0':'brak','1':'1 przelotka','2':'2 przelotki','3':'2 przelotki + mediaport'};
+function fix(set,v){const b=document.querySelector(`[data-set=${set}] [data-v="${v}"]`);b.parentNode.querySelectorAll('button').forEach(x=>{x.classList.toggle('sel',x===b);x.setAttribute('aria-checked',x===b)});st[set]=v}
 function render(){
-  swap('rama',st.rama);swap('top',st.dekor);
-  ['mon1','mon2','mon3'].forEach(g=>showGroup(g,st.mon===g.slice(3)));
-  ['laptop','klaw','mata','przelotka'].forEach(g=>showGroup(g,st[g]));
-  document.getElementById('nDek').textContent=nm(st.dekor)+' '+st.dekor;
+  const forn=st.dekor[0]==='F';
+  if(forn&&st.d!=='80')fix('d','80');
+  document.querySelector('[data-set=d] [data-v="70"]').disabled=forn;
+  const pc=document.getElementById('podc');pc.disabled=!forn;if(!forn&&st.podc){st.podc=false;pc.classList.remove('sel')}
+  swap('rama',st.rama);swap('top',st.dekor+'_'+((st.nar==='r'?'r':'')+(st.lez?'l':'')||'p'));
+  const o=+st.otw;
+  show('.ov[data-g=otw_R]',o>=1);show('.ov[data-g=otw_L]',o>=2);show('.ov[data-g=media]',o>=3);
+  show('.ov[data-g=prz_L]',st.prz==='L');show('.ov[data-g=prz_R]',st.prz==='R');show('.ov[data-g=forbo]',st.forbo);
+  ['mon1','mon2','mon3'].forEach(g=>show(`.ax[data-g=${g}]`,st.mon===g.slice(3)));
+  ['laptop','klaw','mata'].forEach(g=>show(`.ax[data-g=${g}]`,st[g]));
+  document.getElementById('nDek').textContent=nm(st.dekor);
   document.getElementById('nRam').textContent=rn(st.rama);
-  const extra=[['laptop','laptop'],['klaw','klawiatura i mysz'],['mata','mata filcowa'],['przelotka','przelotka Ø80']].filter(x=>st[x[0]]).map(x=>x[1]);
-  const body='woodRISE Light — mój zestaw\nBlat: '+nm(st.dekor)+' '+st.dekor+'\nStelaż: '+rn(st.rama).toLowerCase()+'\nMonitory: '+st.mon+'\nNa blacie: '+(extra.join(', ')||'nic');
+  document.getElementById('nOtw').textContent=OTW[st.otw];
+  const stel=forn?'SELECT (trzykolumnowy)':'CORE (dwukolumnowy)';
+  document.getElementById('nStel').textContent='Stelaż '+stel+(forn?' — do blatów fornirowanych':'')+'. Na zdjęciu poglądowo stelaż CORE.';
+  document.getElementById('tag').textContent=nm(st.dekor)+' · '+st.w+'×'+st.d;
+  const obr=[st.nar==='r'?'narożniki R80':'',o?OTW[st.otw]:'',st.prz!=='0'?'przepust '+(st.prz==='L'?'lewy':'prawy'):'',st.lez?'łezka':'',st.forbo?'mata Forbo':'',st.podc?'podcięcie':''].filter(Boolean);
+  const extra=[['laptop','laptop'],['klaw','klawiatura'],['mata','podkładka filcowa']].filter(x=>st[x[0]]).map(x=>x[1]);
+  const body='woodRISE Light — mój zestaw\nBlat: '+nm(st.dekor)+', '+st.w+'×'+st.d+' cm, 25 mm\nObróbka: '+(obr.join(', ')||'brak')+'\nStelaż: '+stel+', '+rn(st.rama).toLowerCase()+'\nMonitory: '+st.mon+'\nNa blacie: '+(extra.join(', ')||'nic');
   document.getElementById('sumMail').href='mailto:zovu.pl@gmail.com?subject='+encodeURIComponent('woodRISE Light — mój zestaw')+'&body='+encodeURIComponent(body);
 }
-$('[role=radiogroup]').forEach(box=>box.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
-  box.querySelectorAll('button').forEach(x=>{x.classList.toggle('sel',x===b);x.setAttribute('aria-checked',x===b)});
-  st[box.dataset.set]=b.dataset.v;render()}));
-$('.tg').forEach(b=>b.addEventListener('click',()=>{st[b.dataset.t]=!st[b.dataset.t];b.classList.toggle('sel',st[b.dataset.t]);b.setAttribute('aria-pressed',st[b.dataset.t]);render()}));
+$('[role=radiogroup]').forEach(box=>box.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;fix(box.dataset.set,b.dataset.v);render()}));
+$('.tg').forEach(b=>b.addEventListener('click',()=>{if(b.disabled)return;st[b.dataset.t]=!st[b.dataset.t];b.classList.toggle('sel',st[b.dataset.t]);b.setAttribute('aria-pressed',st[b.dataset.t]);render()}));
+$('.tabs button').forEach(b=>b.addEventListener('click',()=>{$('.tabs button').forEach(x=>x.classList.toggle('sel',x===b));$('.pane').forEach(p=>p.classList.toggle('sel',p.id==='p-'+b.dataset.p))}));
 render();
 </script>
 </body>
