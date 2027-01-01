@@ -201,7 +201,7 @@ function render(){
   const pc=document.getElementById('podc');pc.disabled=!forn;if(!forn&&st.podc){st.podc=false;pc.classList.remove('sel')}
   st.prz=st.pt==='0'?'0':st.pt+st.pn;document.getElementById('pnRow').hidden=st.pt==='0';document.getElementById('gnRows').hidden=st.med!=='g';
   const WD=st.w+st.d,shape=st.nar==='r'?'r':'p';
-  fadeTo('gS','shd_'+WD,'lay shdk');fadeTo('gR','rama_'+st.rama+'_'+st.w,'lay');fadeTo('gT','top_'+st.dekor+'_'+shape+'_'+WD,'lay');
+  fadeTo('gS','shd_'+WD,'lay shdk');fadeTo('gR','rama_'+st.rama+'_'+st.w+(st.nar==='r'?'_r':''),'lay');fadeTo('gT','top_'+st.dekor+'_'+shape+'_'+WD,'lay');
   const ovs={otw_R:['o1','o2'].includes(st.prz),otw_L:st.prz==='o2',prz_R:['p1','p2'].includes(st.prz),prz_L:st.prz==='p2',lad:st.med==='i',forbo:st.forbo,pc:st.pc};
   ['c','b'].forEach(k=>['L','S','P'].forEach(p=>ovs['gn_'+k+'_'+p]=st.med==='g'&&st.gk===k&&st.gp===p));
   ['120','140','160','180'].forEach(w=>['70','80'].forEach(d=>{const t=w+d;Object.keys(ovs).forEach(k=>show('ov_'+k+'_'+t,k==='pc'?'ov pcl':'ov',t===WD&&ovs[k]));show('led_'+t,'ov led ledl',t===WD&&st.led)}));
