@@ -177,7 +177,7 @@ const DEK=[['D1','Dekor 1'],['D2','Dekor 2'],['D3','Dekor 3'],['D4','Dekor 4'],[
 const RAM=[['czarny','Czarny','#1d1d1d'],['bialy','Biały','#f4f4f2']];
 const st={dekor:'D1',w:'140',d:'70',nar:'p',pt:'0',pn:'1',med:'0',gk:'c',gp:'P',forbo:false,led:false,pc:false,ps:'P',rama:'czarny',mon:'0',klaw:false};
 const $=(s,r=document)=>[...r.querySelectorAll(s)],stage=document.getElementById('stage'),end=stage.querySelector('.end');
-const pool={},V=14;
+const pool={},V=15;
 function layer(src,cls,parent){if(pool[src])return pool[src];const i=new Image();i.className='sc '+cls;i.alt='';i.decoding='async';i.src='img/'+src+'.webp?v='+V;
   if(parent)document.getElementById(parent).append(i);else end.before(i);return pool[src]=i}
 function fadeTo(group,src,cls){const g=document.getElementById(group),nxt=layer(src,cls,group);
@@ -202,8 +202,10 @@ function render(){
   document.querySelector('[data-set=d] [data-v="70"]').disabled=forn;
   
   st.prz=st.pt==='0'?'0':st.pt+st.pn;document.getElementById('pnRow').hidden=st.pt==='0';document.getElementById('gnRows').hidden=st.med!=='g';document.getElementById('gpRow').hidden=st.med==='0';document.getElementById('psRow').hidden=!st.pc;
-  const gb=b=>document.querySelector(`[data-set=gp] [data-v="${b}"]`),blk={P:st.med==='g'&&st.pt==='p',L:st.med==='g'&&st.pt==='p'&&st.pn==='2'};
-  ['L','P'].forEach(k=>gb(k).disabled=blk[k]);if(blk[st.gp])fix('gp','S');
+  const gb=b=>document.querySelector(`[data-set=gp] [data-v="${b}"]`),gn=st.med==='g',rp=gn&&st.pt==='p';
+  if(rp&&st.pn==='2')fix('pn','1');if(gn&&st.gp==='S')fix('gp',rp?'L':'P');if(rp&&st.gp==='P')fix('gp','L');
+  gb('S').hidden=gn;gb('P').disabled=rp;gb('L').disabled=false;document.querySelector('[data-set=pn] [data-v="2"]').disabled=rp;
+  st.prz=st.pt==='0'?'0':st.pt+st.pn;
   const WD=st.w+st.d,shape=st.nar==='r'?'r':'p';
   const groups=[['gS','bg_'+WD,'lay'],['gR','rama_'+st.rama+'_'+st.w+(st.nar==='r'?'_r':''),'lay'],['gT','top_'+st.dekor+'_'+shape+'_'+WD,'lay']];const want=new Map();
   const ovs={otw_R:['o1','o2'].includes(st.prz),otw_L:st.prz==='o2',prz_R:['p1','p2'].includes(st.prz),prz_L:st.prz==='p2',forbo:st.forbo};
