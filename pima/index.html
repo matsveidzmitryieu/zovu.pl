@@ -112,7 +112,7 @@ button:disabled{opacity:.35;cursor:default}
 .led{mix-blend-mode:screen;z-index:3}
 .shdk{mix-blend-mode:multiply;z-index:0}
 #gS{z-index:0}#gR{z-index:1}#gT{z-index:2}
-.ov{z-index:3}.ledl{z-index:4}.pcl{z-index:5}.ax{z-index:5}
+.ov{z-index:3}.ledl{z-index:4}.pcl{z-index:5}.ax{z-index:5}img[src*="_klaw."]{translate:0 -.68%}img.ax[src*="_mata."]{z-index:4}
 </style>
 </head>
 <body>
@@ -143,7 +143,7 @@ button:disabled{opacity:.35;cursor:default}
         <p class="spec">Płyta <b>EGGER</b>, grubość <b>25 mm</b>, obrzeże <b>2 mm</b>. Blaty fornirowane: dąb naturalny i orzech amerykański, tylko 80 cm głębokości.</p>
         <div class="row"><div class="lb">Monitory na blacie</div><div class="seg" data-set="mon" role="radiogroup" aria-label="Monitory na blacie">
           <button data-v="0" class="sel" role="radio">Brak</button><button data-v="1" role="radio">1</button><button data-v="2" role="radio">2</button><button data-v="3" role="radio">3</button></div></div>
-        <div class="list"><button class="it tg" data-t="klaw" aria-pressed="false"><span class="tx"><b>Klawiatura i mysz</b></span><span class="sw2"></span></button></div>
+        <div class="list"><button class="it tg" data-t="klaw" aria-pressed="false"><span class="tx"><b>Klawiatura i mysz</b></span><span class="sw2"></span></button><button class="it tg" data-t="mata" aria-pressed="false"><span class="tx"><b>Podkładka na biurko</b></span><span class="sw2"></span></button></div>
       </div>
       <div class="pane" id="p-obr">
         <div class="row"><div class="lb">Narożniki</div><div class="seg" data-set="nar" role="radiogroup" aria-label="Narożniki">
@@ -180,9 +180,9 @@ button:disabled{opacity:.35;cursor:default}
 <script>
 const DEK=[['D1','Dekor 1'],['D2','Dekor 2'],['D3','Dekor 3'],['D4','Dekor 4'],['D5','Dekor 5'],['D6','Dekor 6'],['FD','Fornir dąb naturalny'],['FO','Fornir orzech amerykański']];
 const RAM=[['czarny','Czarny','#1d1d1d'],['bialy','Biały','#f4f4f2']];
-const st={dekor:'D1',w:'140',d:'70',nar:'p',pt:'0',pn:'1',med:'0',gk:'c',gp:'P',forbo:false,led:false,podc:false,pc:false,ps:'P',rama:'czarny',mon:'0',klaw:false};
+const st={dekor:'D1',w:'140',d:'70',nar:'p',pt:'0',pn:'1',med:'0',gk:'c',gp:'P',forbo:false,led:false,podc:false,pc:false,ps:'P',rama:'czarny',mon:'0',klaw:false,mata:false};
 const $=(s,r=document)=>[...r.querySelectorAll(s)],stage=document.getElementById('stage'),end=stage.querySelector('.end');
-const pool={},V=12;
+const pool={},V=13;
 function layer(src,cls,parent){if(pool[src])return pool[src];const i=new Image();i.className='sc '+cls;i.alt='';i.decoding='async';i.src='img/'+src+'.webp?v='+V;
   if(parent)document.getElementById(parent).append(i);else end.before(i);return pool[src]=i}
 function fadeTo(group,src,cls){const g=document.getElementById(group),nxt=layer(src,cls,group);
@@ -216,7 +216,7 @@ function render(){
   ['c','b'].forEach(k=>['L','S','P'].forEach(p=>ovs['gn_'+k+'_'+p]=st.med==='g'&&st.gk===k&&st.gp===p));
   ['120','140','160','180'].forEach(w=>['70','80'].forEach(d=>{const t=w+d;if(t!==WD)return;Object.keys(ovs).forEach(k=>ovs[k]&&want.set('ov_'+k+'_'+t,k.startsWith('pc')?'ov pcl':'ov'));if(st.led)want.set('led_'+t,'ov led ledl')}));
   ['mon1','mon2','mon3'].forEach(g=>{if(st.mon===g.slice(3)){want.set('sh_'+g,'ax shd');want.set('col_'+g,'ax')}});
-  ['klaw'].forEach(k=>{if(st[k]){want.set('sh_'+k,'ax shd');want.set('col_'+k,'ax')}});
+  ['klaw','mata'].forEach(k=>{if(st[k]){want.set('sh_'+k,'ax shd');want.set('col_'+k,'ax')}});
   const my=++tok,dec=i=>i.decode?i.decode().catch(()=>{}):Promise.resolve();
   Promise.all([...groups.map(g=>dec(layer(g[1],g[2],g[0]))),...[...want].map(([s_,c])=>dec(layer(s_,c)))]).then(()=>{if(my!==tok)return;requestAnimationFrame(()=>{
     groups.forEach(g=>fadeTo(g[0],g[1],g[2]));
