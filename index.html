@@ -88,7 +88,7 @@ img,video{display:block;max-width:100%}
 .menu a.cta:hover{background:var(--acc)}
 
 /* ---------- hero lens ---------- */
-.hero{position:relative;height:240svh}
+.hero{position:relative;height:160svh}
 .hero .stage{position:sticky;top:0;height:100svh;overflow:hidden}
 .layer{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;padding:0 var(--side)}
 .layer h1,.layer .h1{font:800 clamp(58px,9.6vw,170px)/.88 var(--disp);letter-spacing:-.045em}
@@ -402,7 +402,7 @@ img,video{display:block;max-width:100%}
   .menu.open{display:flex}
   .menu.open a:not(.cta){display:block}
   .menu a{padding:14px 18px;font-size:16px}
-  .hero{height:200svh}
+  .hero{height:150svh}
 }
 @media (max-width:640px){.zgoda{left:8px;right:8px;bottom:8px;padding:14px 14px 12px;font-size:13.5px;border-radius:16px}.zgoda p{margin:4px 0 0}.zgoda .row{margin-top:10px;gap:8px}.zgoda button{min-height:42px;font-size:14px;flex:1 1 0}}
 @media (max-width:640px){.layer .h1,.layer h1{font-size:clamp(46px,14.5vw,88px)}}
@@ -1033,7 +1033,7 @@ img,video{display:block;max-width:100%}
   if(idle&&!still){var k=(now-t0)/1000;tx=W*(.5+.3*Math.sin(k*.45))+0;ty=H*(.48+.22*Math.sin(k*.71+1))}
   x+=(tx-x)*.12;y+=(ty-y)*.12;
   var p=prog(),e=1-Math.pow(1-p,2.2),diag=Math.hypot(W,H);
-  var r=r0+(diag-r0)*e;
+  var r=r0+(diag*.56-r0)*e;
   var cx=x+(W/2-x)*e,cy=y+(H/2-y)*e;
   root.style.setProperty('--r',r.toFixed(1)+'px');
   stage.style.setProperty('--x',cx.toFixed(1)+'px');stage.style.setProperty('--y',cy.toFixed(1)+'px');
