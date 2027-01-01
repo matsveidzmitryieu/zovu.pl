@@ -41,13 +41,13 @@ button:disabled{opacity:.35;cursor:default}
 .stage .sc{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none;user-select:none;-webkit-user-drag:none}
 .grp{position:absolute;inset:0}
 #gR{z-index:1}#gT{z-index:2}
-.lay{opacity:0;transition:opacity .45s ease}
+.lay{opacity:0}
 .lay.on{opacity:1}.lay.prev{opacity:1;transition:none}
 .ov,.ax{z-index:3;opacity:0;visibility:hidden}
 .ax{z-index:4}
 .shd{mix-blend-mode:multiply}
-.ov.on{visibility:visible;animation:fade .35s ease forwards}
-.ov.off{visibility:visible;animation:fade .25s ease reverse forwards}
+.ov.on{visibility:visible;opacity:1}
+.ov.off{opacity:0}
 @keyframes fade{from{opacity:0}to{opacity:1}}
 .ax.on{visibility:visible;animation:wjazd .8s var(--e) forwards}
 .ax.off{visibility:visible;animation:wyjazd .3s ease forwards}
@@ -132,7 +132,7 @@ button:disabled{opacity:.35;cursor:default}
     </div>
     <div class="panel">
       <div class="tabs" role="tablist">
-        <button class="sel" data-p="blat" role="tab">Blat</button><button data-p="obr" role="tab">Obróbka</button><button data-p="stel" role="tab">Stelaż</button><button data-p="nb" role="tab">Na biurku</button>
+        <button class="sel" data-p="blat" role="tab">Blat</button><button data-p="obr" role="tab">Obróbka</button><button data-p="stel" role="tab">Stelaż</button>
       </div>
       <div class="pane sel" id="p-blat">
         <div class="row"><div class="lb">Dekor <b id="nDek"></b></div><div class="sw" data-set="dekor" role="radiogroup" aria-label="Dekor blatu"></div></div>
@@ -141,6 +141,9 @@ button:disabled{opacity:.35;cursor:default}
         <div class="row"><div class="lb">Głębokość</div><div class="seg" data-set="d" role="radiogroup" aria-label="Głębokość blatu">
           <button data-v="70" class="sel" role="radio">70 cm</button><button data-v="80" role="radio">80 cm</button></div></div>
         <p class="spec">Płyta <b>EGGER</b>, grubość <b>25 mm</b>, obrzeże <b>2 mm</b>. Blaty fornirowane: dąb naturalny i orzech amerykański, tylko 80 cm głębokości.</p>
+        <div class="row"><div class="lb">Monitory na blacie</div><div class="seg" data-set="mon" role="radiogroup" aria-label="Monitory na blacie">
+          <button data-v="0" class="sel" role="radio">Brak</button><button data-v="1" role="radio">1</button><button data-v="2" role="radio">2</button><button data-v="3" role="radio">3</button></div></div>
+        <div class="list"><button class="it tg" data-t="klaw" aria-pressed="false"><span class="tx"><b>Klawiatura i mysz</b></span><span class="sw2"></span></button></div>
       </div>
       <div class="pane" id="p-obr">
         <div class="row"><div class="lb">Narożniki</div><div class="seg" data-set="nar" role="radiogroup" aria-label="Narożniki">
@@ -169,14 +172,6 @@ button:disabled{opacity:.35;cursor:default}
         </div>
         <p class="spec" id="nStel"></p>
       </div>
-      <div class="pane" id="p-nb">
-        <div class="row"><div class="lb">Monitory</div><div class="seg" data-set="mon" role="radiogroup" aria-label="Monitory">
-          <button data-v="0" class="sel" role="radio">Brak</button><button data-v="1" role="radio">1</button><button data-v="2" role="radio">2</button><button data-v="3" role="radio">3</button></div></div>
-        <div class="list">
-          <button class="it tg" data-t="klaw" aria-pressed="false"><span class="tx"><b>Klawiatura i mysz</b></span><span class="sw2"></span></button>
-          <button class="it tg" data-t="laptop" aria-pressed="false"><span class="tx"><b>Laptop</b></span><span class="sw2"></span></button>
-        </div>
-      </div>
       <a class="send" id="sumMail" href="#">Wyślij swój zestaw</a>
     </div>
   </main>
@@ -185,15 +180,13 @@ button:disabled{opacity:.35;cursor:default}
 <script>
 const DEK=[['D1','Dekor 1'],['D2','Dekor 2'],['D3','Dekor 3'],['D4','Dekor 4'],['D5','Dekor 5'],['D6','Dekor 6'],['FD','Fornir dąb naturalny'],['FO','Fornir orzech amerykański']];
 const RAM=[['czarny','Czarny','#1d1d1d'],['bialy','Biały','#f4f4f2']];
-const st={dekor:'D1',w:'140',d:'70',nar:'p',pt:'0',pn:'1',med:'0',gk:'c',gp:'P',forbo:false,led:false,podc:false,pc:false,ps:'P',rama:'czarny',mon:'0',klaw:false,laptop:false};
+const st={dekor:'D1',w:'140',d:'70',nar:'p',pt:'0',pn:'1',med:'0',gk:'c',gp:'P',forbo:false,led:false,podc:false,pc:false,ps:'P',rama:'czarny',mon:'0',klaw:false};
 const $=(s,r=document)=>[...r.querySelectorAll(s)],stage=document.getElementById('stage'),end=stage.querySelector('.end');
-const pool={},V=10;
+const pool={},V=12;
 function layer(src,cls,parent){if(pool[src])return pool[src];const i=new Image();i.className='sc '+cls;i.alt='';i.decoding='async';i.src='img/'+src+'.webp?v='+V;
   if(parent)document.getElementById(parent).append(i);else end.before(i);return pool[src]=i}
-function fadeTo(group,src,cls){const g=document.getElementById(group),nxt=layer(src,cls,group);g.dataset.want=src;if(nxt.classList.contains('on'))return;
-  const z=+(g.dataset.z||10)+1;g.dataset.z=z;nxt.style.zIndex=z;
-  const go=()=>{if(g.dataset.want!==src)return;g.querySelectorAll('.on').forEach(cur=>{if(cur===nxt)return;cur.classList.remove('on');cur.classList.add('prev');setTimeout(()=>{if(!cur.classList.contains('on'))cur.classList.remove('prev')},520)});nxt.classList.remove('prev');void nxt.offsetWidth;nxt.classList.add('on')};
-  nxt.complete?go():nxt.addEventListener('load',go,{once:true})}
+function fadeTo(group,src,cls){const g=document.getElementById(group),nxt=layer(src,cls,group);
+  g.querySelectorAll('img').forEach(i=>{if(i!==nxt)i.classList.remove('on','prev')});nxt.classList.add('on')}
 function show(src,cls,on){if(!on&&!pool[src])return;const el=layer(src,cls);const was=el.classList.contains('on');
   if(on&&!was){el.classList.remove('off');void el.offsetWidth;el.classList.add('on')}
   if(!on&&was){el.classList.remove('on');el.classList.add('off');el.addEventListener('animationend',()=>{if(el.classList.contains('off'))el.classList.remove('off')},{once:true})}}
@@ -223,7 +216,7 @@ function render(){
   ['c','b'].forEach(k=>['L','S','P'].forEach(p=>ovs['gn_'+k+'_'+p]=st.med==='g'&&st.gk===k&&st.gp===p));
   ['120','140','160','180'].forEach(w=>['70','80'].forEach(d=>{const t=w+d;if(t!==WD)return;Object.keys(ovs).forEach(k=>ovs[k]&&want.set('ov_'+k+'_'+t,k.startsWith('pc')?'ov pcl':'ov'));if(st.led)want.set('led_'+t,'ov led ledl')}));
   ['mon1','mon2','mon3'].forEach(g=>{if(st.mon===g.slice(3)){want.set('sh_'+g,'ax shd');want.set('col_'+g,'ax')}});
-  ['klaw','laptop'].forEach(k=>{if(st[k]){want.set('sh_'+k,'ax shd');want.set('col_'+k,'ax')}});
+  ['klaw'].forEach(k=>{if(st[k]){want.set('sh_'+k,'ax shd');want.set('col_'+k,'ax')}});
   const my=++tok,dec=i=>i.decode?i.decode().catch(()=>{}):Promise.resolve();
   Promise.all([...groups.map(g=>dec(layer(g[1],g[2],g[0]))),...[...want].map(([s_,c])=>dec(layer(s_,c)))]).then(()=>{if(my!==tok)return;requestAnimationFrame(()=>{
     groups.forEach(g=>fadeTo(g[0],g[1],g[2]));
