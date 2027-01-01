@@ -88,7 +88,7 @@ img,video{display:block;max-width:100%}
 .menu a.cta:hover{background:var(--acc)}
 
 /* ---------- hero lens ---------- */
-.hero{position:relative;height:165svh}
+.hero{position:relative;height:320svh}
 .hero .stage{position:sticky;top:0;height:100svh;overflow:hidden}
 .layer{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;padding:0 var(--side)}
 .layer h1,.layer .h1{font:800 clamp(58px,9.6vw,170px)/.88 var(--disp);letter-spacing:-.045em}
@@ -171,7 +171,7 @@ img,video{display:block;max-width:100%}
 .cur{position:fixed;left:0;top:0;width:16px;height:16px;margin:-8px 0 0 -8px;border-radius:50%;border:2px solid var(--acc);pointer-events:none;z-index:100;transition:width .25s,height .25s,margin .25s,background .25s;display:none;opacity:0}
 .cur.big{width:64px;height:64px;margin:-32px 0 0 -32px;background:rgba(255,74,28,.12)}
 @media (hover:hover) and (pointer:fine){.cur{display:block}}
-.hero .stage{cursor:none}
+/* strzałka zostaje widoczna nad kropką */
 
 /* ---------- responsive ---------- */
 @media (max-width:900px){
@@ -402,7 +402,7 @@ img,video{display:block;max-width:100%}
   .menu.open{display:flex}
   .menu.open a:not(.cta){display:block}
   .menu a{padding:14px 18px;font-size:16px}
-  .hero{height:150svh}
+  .hero{height:260svh}
 }
 @media (max-width:640px){.zgoda{left:8px;right:8px;bottom:8px;padding:14px 14px 12px;font-size:13.5px;border-radius:16px}.zgoda p{margin:4px 0 0}.zgoda .row{margin-top:10px;gap:8px}.zgoda button{min-height:42px;font-size:14px;flex:1 1 0}}
 @media (max-width:640px){.layer .h1,.layer h1{font-size:clamp(46px,14.5vw,88px)}}
