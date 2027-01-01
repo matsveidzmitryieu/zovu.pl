@@ -1045,8 +1045,7 @@ img,video{display:block;max-width:100%}
   requestAnimationFrame(frame);
  }
  addEventListener('scroll',function(){topEl.classList.toggle('solid',hero.getBoundingClientRect().bottom<=80)},{passive:true});
- if(still){root.style.setProperty('--r',r0+'px');stage.style.setProperty('--x',x+'px');stage.style.setProperty('--y',y+'px');stage.style.setProperty('--px',x+'px');stage.style.setProperty('--py',y+'px')}
- else requestAnimationFrame(frame);
+ requestAnimationFrame(frame); /* koło rośnie od przewijania zawsze, także przy 'ogranicz ruch' - wtedy tylko nie pływa samo */
 
  /* ---------- wall ---------- */
  var items=['vidposter3.jpg|t','post_beegelato.jpg','shot_maya.jpg','img/rolka-9-450.webp|t','post_greenproject.jpg','gfx_yt1.jpg','img/rolka-7-450.webp|t','post_pickactive.jpg','shot_shaurma.jpg','post_babajaga.jpg','img/rolka-5-450.webp|t','post_wymiana.jpg','web_marketing.jpg','img/rolka-8-450.webp|t','post_pickladies.jpg','gfx_yt3.jpg','shot_gucio.jpg','vidposter1.jpg|t','post_yturzednik.jpg','shot_jewelry.jpg','img/rolka-3-450.webp|t','post_marketing.jpg','gfx_pick.jpg','post_ytpalant.jpg','shot_beegelato.jpg','vidposter4.jpg|t','post_upwork.jpg','gfx_yt4.jpg','shot_pickactive.jpg','post_yt1.jpg'];
