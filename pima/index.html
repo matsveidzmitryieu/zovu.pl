@@ -111,7 +111,7 @@ button:disabled{opacity:.35;cursor:default}
 .panel .pane{max-height:none}
 .led{mix-blend-mode:screen;z-index:3}
 .shdk{mix-blend-mode:multiply;z-index:0}
-#gS{z-index:0;mix-blend-mode:multiply}#gR{z-index:1}#gT{z-index:2}
+#gS{z-index:0}#gR{z-index:1}#gT{z-index:2}
 .ov{z-index:3}.ledl{z-index:4}.pcl{z-index:5}.ax{z-index:5}
 </style>
 </head>
@@ -187,8 +187,8 @@ const DEK=[['D1','Dekor 1'],['D2','Dekor 2'],['D3','Dekor 3'],['D4','Dekor 4'],[
 const RAM=[['czarny','Czarny','#1d1d1d'],['bialy','Biały','#f4f4f2']];
 const st={dekor:'D1',w:'140',d:'70',nar:'p',pt:'0',pn:'1',med:'0',gk:'c',gp:'P',forbo:false,led:false,podc:false,pc:false,ps:'P',rama:'czarny',mon:'0',klaw:false,laptop:false};
 const $=(s,r=document)=>[...r.querySelectorAll(s)],stage=document.getElementById('stage'),end=stage.querySelector('.end');
-const pool={};
-function layer(src,cls,parent){if(pool[src])return pool[src];const i=new Image();i.className='sc '+cls;i.alt='';i.decoding='async';i.src='img/'+src+'.webp?v=9';
+const pool={},V=10;
+function layer(src,cls,parent){if(pool[src])return pool[src];const i=new Image();i.className='sc '+cls;i.alt='';i.decoding='async';i.src='img/'+src+'.webp?v='+V;
   if(parent)document.getElementById(parent).append(i);else end.before(i);return pool[src]=i}
 function fadeTo(group,src,cls){const g=document.getElementById(group),nxt=layer(src,cls,group);g.dataset.want=src;if(nxt.classList.contains('on'))return;
   const z=+(g.dataset.z||10)+1;g.dataset.z=z;nxt.style.zIndex=z;
@@ -203,6 +203,11 @@ const nm=c=>DEK.find(d=>d[0]===c)[1],rn=c=>RAM.find(r=>r[0]===c)[1];
 const PRZ={'0':'brak','o1':'1 okrągły Ø80','o2':'2 okrągłe Ø80','p1':'1 prostokątny','p2':'2 prostokątne'};
 const MED={'0':'','g':'gniazdo potrójne 230V + USB','i':'ładowarka indukcyjna'};
 function fix(set,v){const b=document.querySelector(`[data-set=${set}] [data-v="${v}"]`);b.parentNode.querySelectorAll('button').forEach(x=>{x.classList.toggle('sel',x===b);x.setAttribute('aria-checked',x===b)});st[set]=v}
+let tok=0,pre=0;
+function preload(){const L=[],W=['120','140','160','180'],D=['70','80'];
+  W.forEach(w=>D.forEach(d=>L.push('bg_'+w+d,'top_'+st.dekor+'_p_'+w+d)));W.forEach(w=>['czarny','bialy'].forEach(r=>L.push('rama_'+r+'_'+w,'rama_'+r+'_'+w+'_r')));
+  DEK.forEach(x=>W.forEach(w=>D.forEach(d=>L.push('top_'+x[0]+'_p_'+w+d))));DEK.forEach(x=>W.forEach(w=>D.forEach(d=>L.push('top_'+x[0]+'_r_'+w+d))));
+  const q=[...new Set(L)].filter(k=>!pool[k]);let n=0;const next=()=>{const k=q.shift();if(!k)return;const i=new Image();i.onload=i.onerror=next;i.src='img/'+k+'.webp?v='+V};for(;n<3;n++)next()}
 function render(){
   const forn=st.dekor[0]==='F';
   if(forn&&st.d!=='80')fix('d','80');
@@ -212,13 +217,19 @@ function render(){
   const gb=b=>document.querySelector(`[data-set=gp] [data-v="${b}"]`),blk={P:st.med==='g'&&st.pt==='p',L:st.med==='g'&&st.pt==='p'&&st.pn==='2'};
   ['L','P'].forEach(k=>gb(k).disabled=blk[k]);if(blk[st.gp])fix('gp','S');
   const WD=st.w+st.d,shape=st.nar==='r'?'r':'p';
-  fadeTo('gS','shd_'+WD,'lay shdk');fadeTo('gR','rama_'+st.rama+'_'+st.w+(st.nar==='r'?'_r':''),'lay');fadeTo('gT','top_'+st.dekor+'_'+shape+'_'+WD,'lay');
+  const groups=[['gS','bg_'+WD,'lay'],['gR','rama_'+st.rama+'_'+st.w+(st.nar==='r'?'_r':''),'lay'],['gT','top_'+st.dekor+'_'+shape+'_'+WD,'lay']];const want=new Map();
   const ovs={otw_R:['o1','o2'].includes(st.prz),otw_L:st.prz==='o2',prz_R:['p1','p2'].includes(st.prz),prz_L:st.prz==='p2',forbo:st.forbo};
   ['L','S','P'].forEach(p=>ovs['lad_'+p]=st.med==='i'&&st.gp===p);['L','P'].forEach(p=>['c','b'].forEach(k=>ovs['pc_'+p+'_'+k]=st.pc&&st.ps===p&&(st.rama==='bialy'?'b':'c')===k));
   ['c','b'].forEach(k=>['L','S','P'].forEach(p=>ovs['gn_'+k+'_'+p]=st.med==='g'&&st.gk===k&&st.gp===p));
-  ['120','140','160','180'].forEach(w=>['70','80'].forEach(d=>{const t=w+d;Object.keys(ovs).forEach(k=>show('ov_'+k+'_'+t,k.startsWith('pc')?'ov pcl':'ov',t===WD&&ovs[k]));show('led_'+t,'ov led ledl',t===WD&&st.led)}));
-  ['mon1','mon2','mon3'].forEach(g=>{show('sh_'+g,'ax shd',st.mon===g.slice(3));show('col_'+g,'ax',st.mon===g.slice(3))});
-  ['klaw','laptop'].forEach(k=>{show('sh_'+k,'ax shd',st[k]);show('col_'+k,'ax',st[k])});
+  ['120','140','160','180'].forEach(w=>['70','80'].forEach(d=>{const t=w+d;if(t!==WD)return;Object.keys(ovs).forEach(k=>ovs[k]&&want.set('ov_'+k+'_'+t,k.startsWith('pc')?'ov pcl':'ov'));if(st.led)want.set('led_'+t,'ov led ledl')}));
+  ['mon1','mon2','mon3'].forEach(g=>{if(st.mon===g.slice(3)){want.set('sh_'+g,'ax shd');want.set('col_'+g,'ax')}});
+  ['klaw','laptop'].forEach(k=>{if(st[k]){want.set('sh_'+k,'ax shd');want.set('col_'+k,'ax')}});
+  const my=++tok,dec=i=>i.decode?i.decode().catch(()=>{}):Promise.resolve();
+  Promise.all([...groups.map(g=>dec(layer(g[1],g[2],g[0]))),...[...want].map(([s_,c])=>dec(layer(s_,c)))]).then(()=>{if(my!==tok)return;requestAnimationFrame(()=>{
+    groups.forEach(g=>fadeTo(g[0],g[1],g[2]));
+    want.forEach((c,s_)=>show(s_,c,true));
+    Object.keys(pool).forEach(k=>{const el=pool[k];if(!want.has(k)&&el.classList.contains('on')&&!el.parentNode.classList.contains('grp'))show(k,'',false)});
+    if(!pre){pre=1;preload()}})});
   document.getElementById('nDek').textContent=nm(st.dekor);
   document.getElementById('nRam').textContent=rn(st.rama);
   const stel=forn?'SELECT':'CORE';
